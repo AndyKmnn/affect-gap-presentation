@@ -438,6 +438,30 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
 (function(){
   const g=document.getElementById('gap-g');
   const PW=1100,PX=7,b1=230,b2=570;
+
+    const mask=document.createElement('div');
+  mask.style.cssText='position:absolute;background:var(--bg);pointer-events:none;transition:opacity .45s;opacity:1';
+  sl.appendChild(mask);
+
+  function positionMask(){
+    const r=h2.getBoundingClientRect();
+    const sr=sl.getBoundingClientRect();
+    const scale=sr.width/1600||1;
+    const x=(r.left-sr.left)/scale;
+    const y=(r.top-sr.top)/scale;
+    const w=(r.width)/scale;
+    const h=(r.height)/scale;
+    // Start ~38% across the h2 width (after "With side effects,") and cover to the right edge
+    const startRatio=0.38;
+    mask.style.left=(x+w*startRatio)+'px';
+    mask.style.top=(y-2)+'px';
+    mask.style.width=(w*(1-startRatio)+8)+'px';
+    mask.style.height=(h+6)+'px';
+  }
+  positionMask();
+  addEventListener('resize',positionMask);
+  if(document.fonts)document.fonts.ready.then(positionMask);
+  
   txt(g,60,40,'money',{'font-size':26,'font-weight':700,fill:C.money});
   txt(g,60,350,'side effects',{'font-size':26,'font-weight':700,fill:C.feel});
   const mA=Box(g,{x:120,base:b1,PW,PX,color:C.money,name:'A',fs:22}),mB=Box(g,{x:350,base:b1,PW,PX,color:C.money,name:'B',fs:22});
@@ -470,6 +494,11 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   R['sl-gap']=()=>{bars.forEach(b=>setA(b.r,{height:0,y:BB}));
     mA.set({w:.15,h:20,wText:'15%'},0);mB.set({w:.10,h:25,wText:'10%'},0);fA.set({w:.15,h:20,wText:'15%'},0);fB.set({w:.10,h:25,wText:'10%'},0);[br,gapT].forEach(e=>e.style.opacity=0)};
   H['sl-gap']=s=>{const gv=gameVals();
+
+    positionMask();
+    mask.style.transition=STATIC?'none':'opacity .45s';
+    mask.style.opacity=s>=2?0:1;
+                  
     show(ask,s===0);show(evA,s>=0);show(evB,s>=0);show(hdr,s>=1);show(sL,s>=1);
     setBar(bars[0],61.0,s>=1);show(hiBox,s>=1);setBar(bars[1],49.4,s>=2);show(hiRedBox,s>=2);show(br,s>=2,400);show(gapT,s>=3);
     setBar(bars[2],gv.money,s>=4);setBar(bars[3],gv.feel,s>=4);show(gL,s>=4)};
