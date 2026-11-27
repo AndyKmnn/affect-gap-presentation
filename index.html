@@ -475,7 +475,7 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
     mA.set({w:.15,h:20,wText:'15%'},0);mB.set({w:.10,h:25,wText:'10%'},0);fA.set({w:.15,h:20,wText:'15%'},0);fB.set({w:.10,h:25,wText:'10%'},0);[br,gapT].forEach(e=>e.style.opacity=0)};
   H['sl-gap']=s=>{const gv=gameVals();
     show(ask,s===0);show(evA,s>=0);show(evB,s>=0);show(hdr,s>=1);show(sL,s>=1);
-    setBar(bars[0],61.0,s>=1);show(hiBox,s>=1);setBar(bars[1],49.4,s>=2);show(hiRedBox,s>=2);show(br,s>=2,400);show(mask, s<= 2);show(gapT,s>=3);
+    setBar(bars[0],61.0,s>=1);show(hiBox,s>=1);setBar(bars[1],49.4,s>=2);show(hiRedBox,s>=2);show(br,s>=2,400);show(mask, s< 2);show(gapT,s>=3);
     setBar(bars[2],gv.money,s>=4);setBar(bars[3],gv.feel,s>=4);show(gL,s>=4)};
 })();
 
