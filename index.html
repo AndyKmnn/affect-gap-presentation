@@ -737,7 +737,7 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
   // model fit panel
   txt(fit,720,500,'Which fits the choices better?',{'font-size':26,fill:C.dim});
   txt(fit,720,548,'money:',{'font-size':28,'font-weight':700,fill:C.money});txt(fit,940,548,'CPT clearly better than minimax',{'font-size':28});
-  txt(fit,720,594,'side effects:',{'font-size':28,'font-weight':700,fill:C.feel});txt(fit,940,594,'CPT = minimax, a tie',{'font-size':28});
+  txt(fit,720,594,'side effects:',{'font-size':28,'font-weight':700,fill:C.feel});txt(fit,940,594,'CPT ≈ minimax, a tie',{'font-size':28});
   lines(txt(open,720,650,'',{'font-size':28,'font-weight':700,fill:C.ochre}),720,['Different rule or very flat curve? Data can’t tell.']);
   function fitDraw(s){show(fit,s>=3)}
 })();
