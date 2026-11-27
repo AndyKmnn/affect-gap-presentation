@@ -342,6 +342,8 @@ function Box(g,o){
   return b}
 function axis(g,x0,base,x1){return el('line',{x1:x0,y1:base,x2:x1,y2:base,stroke:C.dim,'stroke-width':2},g)}
 function bracket(g,x1,y1,x2,y2,top,col=C.ochre){return el('path',{d:`M${x1} ${y1} L${x1} ${top} L${x2} ${top} L${x2} ${y2}`,fill:'none',stroke:col,'stroke-width':3},g)}
+function Rect(p,{x,y,w,h,fill='var(--bg)'}){const d=document.createElement('div');d.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${fill};pointer-events:none;transition:opacity .45s`;p.appendChild(d);return d}
+
 
 // ---- game ----
 function gameVals(){return{feel:+document.getElementById('in-feel').value||0,money:+document.getElementById('in-money').value||0}}
@@ -436,6 +438,7 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
 
 // ---- GAP ----
 (function(){
+  const sl=document.getElementById('sl-gap');
   const g=document.getElementById('gap-g');
   const PW=1100,PX=7,b1=230,b2=570;
   const mask = Rect(sl, { x: 405, y: 66, w: 720, h: 58, fill:'#F7F5F0' });
