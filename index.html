@@ -442,6 +442,8 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   txt(g,60,350,'side effects',{'font-size':26,'font-weight':700,fill:C.feel});
   const mA=Box(g,{x:120,base:b1,PW,PX,color:C.money,name:'A',fs:22}),mB=Box(g,{x:350,base:b1,PW,PX,color:C.money,name:'B',fs:22});
   const fA=Box(g,{x:120,base:b2,PW,PX,color:C.feel,name:'A',fs:22}),fB=Box(g,{x:350,base:b2,PW,PX,color:C.feel,name:'B',fs:22});
+  const evA=txt(g,120+0.15*PW/2,b1-20*PX/2,'3.0',{'text-anchor':'middle','dominant-baseline':'central','font-size':28,'font-weight':700,fill:'#fff',opacity:0});
+  const evB=txt(g,350+0.10*PW/2,b1-25*PX/2,'2.5',{'text-anchor':'middle','dominant-baseline':'central','font-size':28,'font-weight':700,fill:'#fff',opacity:0});
   txt(g,600,330,'=',{'font-size':48,'font-weight':700});
   txt(g,600,370,'own WTP',{'font-size':22,fill:C.dim});
   const X0=760,BW=120,BB=560,SY=4.2;
@@ -451,6 +453,10 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   const bars=[[C.money,X0],[C.feel,X0+BW+10],[C.money,X0+330],[C.feel,X0+330+BW+10]].map(([c,x])=>{
     const r=el('rect',{x,y:BB,width:BW,height:0,fill:c},g);const t=txt(g,x+BW/2,BB,'',{'text-anchor':'middle','font-size':32,'font-weight':700,fill:c});return{r,t}});
   bars[0].dec=bars[1].dec=true;
+  const b0H=61.0*SY;
+  const hiBox=el('rect',{x:X0-8,y:BB-b0H-8,width:BW+16,height:b0H+16,fill:'none',stroke:C.dim,'stroke-width':4,opacity:0},g);
+  const fAW=0.15*PW, fAH=20*PX;
+  const hiRedBox=el('rect',{x:120-8,y:b2-fAH-8,width:fAW+16,height:fAH+16,fill:'none',stroke:C.dim,'stroke-width':4,opacity:0},g);
   const sL=txt(g,X0+BW+5,BB+40,'study',{'text-anchor':'middle','font-size':26,'font-weight':600,opacity:0});
   const gL=txt(g,X0+330+BW+5,BB+40,'our game (picked B)',{'text-anchor':'middle','font-size':26,'font-weight':600,opacity:0});
   const top=BB-61*SY-60;
