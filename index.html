@@ -384,7 +384,7 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   const ar=el('g',{opacity:0},g);
   const ln=el('line',{x1:360,y1:Y,x2:360,y2:Y,stroke:C.ink,'stroke-width':3},ar);
   el('path',{d:'M756 '+Y+' l-16 -9 l0 18 Z',fill:C.ink},ar);
-  txt(ar,550,Y-20,'How much extra to avoid it?',{'text-anchor':'middle','font-size':26,'font-weight':600});
+  txt(ar,520,Y-20,'How much extra to avoid it?',{'text-anchor':'middle','font-size':26,'font-weight':600});
   const tok=el('rect',{x:40,y:Y-55,width:300,height:110,rx:8,fill:C.feel,opacity:0},g);
   const val=el('g',{opacity:0},g);
   txt(val,AX+70,Z+50,'−20 CHF',{'font-size':34,'font-weight':700,fill:C.money});
