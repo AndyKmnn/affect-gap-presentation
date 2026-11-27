@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Affect Gap</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--ink:#1E1E1E;--dim:#6E6A63;--line:#D9D4CA;--money:#3D6A8A;--feel:#A8473B;--ochre:#B8862B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px}
+.slide{position:absolute;inset:0;padding:70px 100px;visibility:hidden}
+.slide.active{visibility:visible}
+h1{font-weight:700;font-size:76px;line-height:1.1}
+h2{font-weight:700;font-size:46px}
+.money{color:var(--money)}.feel{color:var(--feel)}.dim{color:var(--dim)}
+.t{font-size:32px;line-height:1.4}
+svg text{font-family:'Source Sans 3',sans-serif}
+.foot{position:absolute;bottom:34px;left:100px;right:100px;font-size:18px;color:var(--dim)}
+input.num{width:96px;font:700 34px 'Source Sans 3';background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 8px;text-align:right}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42%;overflow:auto;background:#1E1E1Eee;color:#f2f2f2;font:21px/1.45 'Source Sans 3';padding:16px 28px;display:none;z-index:10}
+#notes b{color:#E2B65A}
+aside{display:none}
+.parts{margin-top:110px;font-size:44px;line-height:1.25}
+.parts li{list-style:none;margin-bottom:34px;color:#B5AFA5;font-weight:600}
+.parts li.on{color:var(--ink);font-weight:700}
+.parts li span{display:inline-block;width:70px}
+.recap{font-size:30px;color:var(--dim);margin-top:40px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" data-steps="1">
+  <aside>Introduce the group and the paper.</aside>
+  <div style="position:absolute;top:280px;left:100px">
+    <h1>The Affect Gap in Risky Choice</h1>
+    <p class="t dim" style="margin-top:28px">Pachur, Hertwig &amp; Wolkewitz (2014)</p>
+    <p class="t dim" style="margin-top:60px;font-size:24px">Andy Kohlmann &amp; Arda · JDM seminar</p>
+  </div>
+</section>
+
+<!-- 2 GAME -->
+<section class="slide" data-steps="1" id="sl-game">
+  <aside><b>In my head:</b> what did you actually choose?<br>
+  "You just played two rounds. Same probabilities, same prices: once as side effects, once as money. Here is what you picked. Keep these numbers in mind, we come back to them."<br>
+  Type the live share of B-choices into the two boxes.</aside>
+  <h2>What you picked in the game</h2>
+  <div style="display:flex;gap:60px;margin-top:60px">
+    <div style="flex:1">
+      <p class="t feel" style="font-weight:700">Round 1: side effects</p>
+      <p class="t" style="margin-top:16px">A: fever, 15% probability<br>B: insomnia, 10% probability</p>
+      <p class="t" style="margin-top:30px">Picked B: <input class="num" id="in-feel" type="number" min="0" max="100" value="49"> %</p>
+    </div>
+    <div style="flex:1">
+      <p class="t money" style="font-weight:700">Round 2: money</p>
+      <p class="t" style="margin-top:16px">A: lose 20 CHF, 15% probability<br>B: lose 25 CHF, 10% probability</p>
+      <p class="t" style="margin-top:30px">Picked B: <input class="num" id="in-money" type="number" min="0" max="100" value="61"> %</p>
+    </div>
+  </div>
+  <p class="foot" id="game-foot">Presets are placeholders; type in our live results.</p>
+</section>
+
+<!-- 3 EV -->
+<section class="slide" data-steps="7" id="sl-ev">
+  <aside><b>In my head:</b> how does a textbook decision-maker choose?<br>
+  Step 1: "Option A: you lose 20 CHF. If it were certain, that is the whole box: height is how bad, full width is 100%."<br>
+  Step 2: "But it only happens with 15% probability. So the box shrinks to 15% of its width."<br>
+  Step 3: "What is left, the area, is what you lose on average: 15% of 20 CHF is 3 CHF."<br>
+  Step 4: "Option B: worse, 25 CHF, but only 10%. Average loss 2.5."<br>
+  Step 5: "B has the smaller average loss, so B is the better bet."<br>
+  Step 6: "Probability times outcome. And that's why it's called the expected value, EV. Classic models of risky choice all build on this product."<br>
+  Step 7: "Notice what is missing: any feeling. Does emotion change this? That is what the paper asks."</aside>
+  <h2>Classic models weigh each outcome by its probability</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="ev-g"></g></svg>
+  <p class="foot">Values from the example person in Pachur et al. (2014): fever = 20 CHF, insomnia = 25 CHF, here as money losses.</p>
+</section>
+
+<!-- 4 PARTS -->
+<section class="slide" data-steps="1">
+  <aside><b>In my head:</b> what will we find out?<br>
+  "The paper asks three questions, and we follow them. First: is there an affect gap, do people choose differently when the outcome comes with a strong feeling? Second: if yes, why? Third: could the classic model explain it anyway?"</aside>
+  <h2>Three questions</h2>
+  <ol class="parts">
+    <li class="on"><span>1</span>Is there an affect gap?</li>
+    <li><span>2</span>Why?</li>
+    <li><span>3</span>Or just a bent probability curve?</li>
+  </ol>
+</section>
+
+<!-- 5 WTP -->
+<section class="slide" data-steps="3" id="sl-wtp">
+  <aside><b>In my head:</b> how can we compare a side effect with money at all?<br>
+  Step 1: "Fever, for sure. How do we put that on the same scale as money?"<br>
+  Step 2: "The study asked: two equally good drugs, one gives you fever for sure, the other has no side effect. How much extra would you pay for the one without? This person says 20 CHF. And that's why it's called willingness to pay, WTP." (Example person from the paper; the median for fever was 10 CHF.)<br>
+  Step 3: "Now the trick: each person also gets a money version of every gamble, with their own WTP in place of the side effect. 15% probability of fever becomes 15% probability of losing 20 CHF. Same person, same worth, by construction."</aside>
+  <h2>A feeling can be turned into a price</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="wtp-g"></g></svg>
+  <p class="foot">Asked for each of 12 side effects, Study 1, Pachur et al. (2014). 20 CHF = the paper’s example person.</p>
+</section>
+
+<!-- 6 FEEL -->
+<section class="slide" data-steps="4" id="sl-feel">
+  <aside><b>In my head:</b> same price, but does it feel the same?<br>
+  Step 1: "On the money scale, fever and its price are equal. That is how we built it."<br>
+  Step 2: "People also rated how upset they would be, from 1 to 10: once for getting the fever, once for paying its price. Price 3.88, fever 5.03."<br>
+  Step 3: "Same price, but more upset. That extra layer is the feeling on top of the money, and it was there for all 12 side effects."<br>
+  Step 4: "Outcomes that trigger strong feelings are called affect-rich, like the fever. Outcomes with weak feelings are affect-poor, like money. That is the comparison the whole paper is about."</aside>
+  <h2>Same price, stronger feeling</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="feel-g"></g></svg>
+  <p class="foot">Upset ratings: means over 40 people for fever and for each person’s own price (Pachur et al., 2014, Table 1). Higher for all 12 side effects.</p>
+</section>
+
+<!-- 7 GAP -->
+<section class="slide" data-steps="5" id="sl-gap">
+  <aside><b>In my head:</b> does the extra feeling change the choice?<br>
+  Step 1: "Each person saw every gamble twice: with side effects and with their own WTP as money. Same probabilities, same worth. The better bet is the one with the smaller average loss. In which version do people pick it more often? What do you expect?"<br>
+  Step 2: "With money, 61% of choices went to the better bet."<br>
+  Step 3: "With side effects, only 49%. Nothing changed but the feeling."<br>
+  Step 4: "And that's why it's called the affect gap: same worth, different choice."<br>
+  Step 5: "And you: [read our numbers]."<br>
+  Backup: on average a person flipped their choice in 46% of the matched pairs.</aside>
+  <h2>With side effects, fewer people take the better bet</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="gap-g"></g></svg>
+  <p class="foot">Share of choices for the option with the higher EV, in problems where the EVs differ. Study 1 (40 people), Pachur et al. (2014).</p>
+</section>
+
+<!-- 8 GAINS -->
+<section class="slide" data-steps="3" id="sl-gains">
+  <aside><b>In my head:</b> is this only about bad feelings?<br>
+  Step 1: "Study 2 flipped to good things: extras for a holiday, like a sea view."<br>
+  Step 2: "Same trick: what would you pay to get it? The median was 50 CHF, this time above zero."<br>
+  Step 3: "Same pattern: with money, 84% chose the better bet; with the hotel extras, 71%. The affect gap holds for good feelings too."</aside>
+  <h2>The gap also appears with good things</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="gains-g"></g></svg>
+  <p class="foot">Study 2 (80 people, 15 hotel extras), Pachur et al. (2014). Sea view: median WTP.</p>
+</section>
+
+<!-- 9 PARTS 2 -->
+<section class="slide" data-steps="1">
+  <aside><b>In my head:</b> where are we?<br>
+  "So far: same price, stronger feeling, different choice. That is the affect gap, for bad and good things. Next question: why?"</aside>
+  <h2>Three questions</h2>
+  <ol class="parts">
+    <li><span>1</span>Is there an affect gap? <span style="width:auto;color:var(--ochre)">&nbsp;Yes</span></li>
+    <li class="on"><span>2</span>Why?</li>
+    <li><span>3</span>Or just a bent probability curve?</li>
+  </ol>
+  <p class="recap">Same price, stronger feeling, different choice.</p>
+</section>
+
+<!-- 10 RULES -->
+<section class="slide" data-steps="5" id="sl-rules">
+  <aside><b>In my head:</b> what rule would pick the worse bet?<br>
+  Step 1: "Back to our two side effects. The EV strategy compares the areas: smaller average loss wins, so B."<br>
+  Step 2: "Now a much simpler rule. Forget the probabilities. Only ask: how bad can it get?"<br>
+  Step 3: "Fever is milder than insomnia, so this rule picks A, the worse bet by EV."<br>
+  Step 4: "It minimizes the maximum loss. And that's why it's called minimax."<br>
+  Step 5: "For good things, like the hotel extras, the mirror rule: pick the option with the best outcome, maximax. Both rules ignore probabilities."</aside>
+  <h2>A second rule ignores probabilities</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="rules-g"></g></svg>
+  <p class="foot">Strategies modelled in Pachur et al. (2014). Example values from the paper’s example person.</p>
+</section>
+
+<!-- 11 CLASSIFICATION -->
+<section class="slide" data-steps="4" id="sl-class">
+  <aside><b>In my head:</b> who uses which rule, and how do we know?<br>
+  Step 1: "For each person, the authors checked: which rule predicts their 13 choices best? Here, made up: EV gets 11 of 13 right, minimax 5. This person counts as an EV user. People that no rule fits better than chance count as guessing."<br>
+  Step 2: "With money, 60% of people are best described by EV, only 5% by minimax."<br>
+  Step 3: "With side effects, the same people: EV drops to 30%, minimax jumps to 45%."<br>
+  Step 4: "Guessing stays about the same, so this is not noise: people switch rules. Same with the hotel extras, where people switch to maximax." (Backup: 86% of flips where the rules disagree go exactly this way.)</aside>
+  <h2>With side effects, people switch to minimax</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="class-g"></g></svg>
+  <p class="foot">Best-fitting rule per person, Study 1 (40 people); hotel extras: Study 2 (80 people). Pachur et al. (2014). Top rows: illustration.</p>
+</section>
+
+<!-- 12 SEARCH -->
+<section class="slide" data-steps="6" id="sl-search">
+  <aside><b>In my head:</b> can we see the rule while people decide?<br>
+  Step 1: "Study 3 hid every number behind a box. You click to see it. This tool is called Mouselab. The order of clicks shows how you compare."<br>
+  Step 2: "One way: drug by drug. Open A's probability, A's side effect, then the same for B. You combine probability and outcome for each drug. That is what EV needs."<br>
+  Step 3: "And that's why it's called alternative-wise search: one alternative at a time."<br>
+  Step 4: "Other way: row by row. Compare the side effects across drugs, maybe never open the probabilities. That is all minimax needs."<br>
+  Step 5: "That's dimension-wise search: one dimension at a time."<br>
+  Step 6: "So, with side effects: what do you expect?"</aside>
+  <h2>Two ways to search the same table</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="search-g"></g></svg>
+  <p class="foot">Study 3 (96 people), Pachur et al. (2014). Layout simplified; in the study a box stayed open only while the mouse button was pressed.</p>
+</section>
+
+<!-- 13 LOOKS -->
+<section class="slide" data-steps="4" id="sl-looks">
+  <aside><b>In my head:</b> which pattern shows up?<br>
+  Step 1: "With money, people open probability and outcome boxes equally often, about 5.5 times per problem."<br>
+  Step 2: "With side effects, both drop, and probabilities drop the most: 4.0. Now outcomes get more looks than probabilities."<br>
+  Step 3: "Overall, about a quarter fewer clicks: 8.5 instead of 11.1."<br>
+  Step 4: "And the search is less alternative-wise, more row by row. Exactly the pattern minimax needs." (Backup: SM index 3.20 vs. 1.95, p = .05; higher = more alternative-wise.)</aside>
+  <h2>With side effects, probabilities get fewer looks</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="looks-g"></g></svg>
+  <p class="foot">Boxes opened per problem, both drugs together. Study 3 (96 people), Pachur et al. (2014).</p>
+</section>
+
+<!-- 14 NEGLECT -->
+<section class="slide" data-steps="4" id="sl-neglect">
+  <aside><b>In my head:</b> what ties this together?<br>
+  Step 1: "Our two side effects once more, drawn by probability and how bad."<br>
+  Step 2: "If probability stops counting, the width stops mattering. Both boxes become equally wide. Only how bad is left, and A wins."<br>
+  Step 3: "And that's why it's called probability neglect. We saw it twice: in the switch to minimax and in the fewer looks at probabilities."<br>
+  Step 4: "Important: more often, not always. With side effects, 45% were best described by minimax, not everyone."</aside>
+  <h2>When feelings are strong, the width stops mattering</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="neglect-g"></g></svg>
+  <p class="foot">Term from Sunstein (2002), used by Pachur et al. (2014). Share: Study 1.</p>
+</section>
+
+<!-- 15 PARTS 3 -->
+<section class="slide" data-steps="1">
+  <aside><b>In my head:</b> where are we?<br>
+  "Why the gap: with strong feelings, people switch to a rule that ignores probabilities, and they look at probabilities less. Probability neglect. Last question: could the classic model explain this anyway, just with a bent probability curve?"</aside>
+  <h2>Three questions</h2>
+  <ol class="parts">
+    <li><span>1</span>Is there an affect gap? <span style="width:auto;color:var(--ochre)">&nbsp;Yes</span></li>
+    <li><span>2</span>Why? <span style="width:auto;color:var(--ochre)">&nbsp;Probability neglect</span></li>
+    <li class="on"><span>3</span>Or just a bent probability curve?</li>
+  </ol>
+  <p class="recap">Strong feeling: minimax instead of EV, fewer looks at probabilities.</p>
+</section>
+
+<!-- 16 CPT 1 -->
+<section class="slide" data-steps="3" id="sl-cpt1">
+  <aside><b>In my head:</b> how does the classic model handle probabilities?<br>
+  Step 1: "Prospect theory, which you know from the course, keeps probability times outcome. But it first turns each probability into a decision weight. If you took probabilities at face value, the weight would just equal the probability: 10% counts 0.10, 90% counts 0.90."<br>
+  Step 2: "That's not what people do. Fitted to the money choices in Study 1, the curve bends: 10% counts like 0.46, 90% only like 0.79. Small probabilities count more, large ones less. But 90% still counts clearly more than 10%."<br>
+  Step 3: "Flat in the middle, steep at the ends. And that's why it's called the inverse S-shape."</aside>
+  <h2>Prospect theory bends probabilities</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="cpt1-g"></g></svg>
+  <p class="foot">Cumulative prospect theory (CPT), weighting function fitted to all money choices, Study 1, Pachur et al. (2014), Table 2.</p>
+</section>
+
+<!-- 17 CPT 2 -->
+<section class="slide" data-steps="5" id="sl-cpt2">
+  <aside><b>In my head:</b> what does the curve look like for side effects?<br>
+  Step 1: "The money curve from before."<br>
+  Step 2: "Now fitted to the side-effect choices. The curve goes almost flat. 10% and 90% both count about 0.09."<br>
+  Step 3: "Equal weights, whatever the probability. That is the same picture as our equal-width boxes: probability neglect, inside prospect theory."<br>
+  Step 4: "Which explains the choices better? For money, prospect theory clearly beats minimax. For side effects, they fit about equally well."<br>
+  Step 5: "So: a different rule, or just a very flat curve? The data can't tell. Either way, the probabilities lose their influence."<br>
+  Backup: flat curve also in Study 3 (there at a higher level, about 0.84, because the elevation δ differs); for the hotel extras the curvature did not differ. Model fit: BIC, Table 3.</aside>
+  <h2>With side effects, the curve goes nearly flat</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="cpt2-g"></g></svg>
+  <p class="foot">CPT fitted to all choices, Study 1, Pachur et al. (2014), Tables 2–3. Flat curve also in Study 3; no difference for hotel extras.</p>
+</section>
+
+<!-- 18 FINDINGS -->
+<section class="slide" data-steps="3" id="sl-find">
+  <aside><b>In my head:</b> what should you take home?<br>
+  1: "Affect gap: same probabilities, same worth, but with strong feelings the higher-EV option is chosen less often."<br>
+  2: "Why: people switch from EV to minimax and look at probabilities less. Probability neglect."<br>
+  3: "Open: is it a different rule, or just a very flat prospect-theory curve? The models can't tell them apart."</aside>
+  <h2>What we take from the paper</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:30px"><g id="find-g"></g></svg>
+</section>
+
+<!-- 19 REAL LIFE -->
+<section class="slide" data-steps="4" id="sl-life">
+  <aside><b>In my head:</b> where does this matter outside the lab?<br>
+  1: "After 9/11: fly and fear a terror attack, or drive and risk an accident? Many chose the car, although driving is riskier. Gigerenzer (2004) traced extra road deaths to this switch." (The paper opens with this example.)<br>
+  2: "Medical treatments: people seem unwilling to weigh medical outcomes by their probabilities (DeKay et al., 2006)."<br>
+  3: "What follows? Earlier work (Rottenstreich &amp; Hsee, 2001) said: strong feelings make small probabilities loom large, so draw attention away from them. If people neglect probabilities instead, the opposite follows: make them more visible."<br>
+  4: "For example as an icon array: insomnia, 10 in 100 people. That is the paper's suggestion; it was not tested in these studies."</aside>
+  <h2>Where this matters</h2>
+  <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="life-g"></g></svg>
+</section>
+
+<!-- 20 Q&A -->
+<section class="slide" data-steps="1">
+  <aside>Questions. Backup numbers in the notes of slides 7, 11, 13 and 17.</aside>
+  <h1 style="margin-top:160px">Questions</h1>
+  <div class="foot" style="line-height:1.6">
+    Pachur, T., Hertwig, R., &amp; Wolkewitz, R. (2014). The affect gap in risky choice. <i>Decision, 1</i>(1), 64–78.<br>
+    DeKay, M. L., Hershey, J. C., Spranca, M. D., Ubel, P. A., &amp; Asch, D. A. (2006). Are medical treatments for individuals and groups like single-play and multiple-play gambles? <i>Judgment and Decision Making, 1</i>, 134–145.<br>
+    Gigerenzer, G. (2004). Dread risk, September 11, and fatal traffic accidents. <i>Psychological Science, 15</i>, 286–287.<br>
+    Rottenstreich, Y., &amp; Hsee, C. K. (2001). Money, kisses, and electric shocks. <i>Psychological Science, 12</i>, 185–190.<br>
+    Sunstein, C. R. (2002). Probability neglect: Emotions, worst cases, and law. <i>Yale Law Journal, 112</i>, 61–107.<br>
+    Waters, E. A., Weinstein, N. D., Colditz, G. A., &amp; Emmons, K. M. (2007). Reducing aversion to side effects in preventive medical treatment decisions. <i>J. Exp. Psychol.: Applied, 13</i>, 11–21.
+  </div>
+</section>
+
+</div>
+<div id="notes"></div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const C={bg:'#F7F5F0',ink:'#1E1E1E',dim:'#6E6A63',line:'#D9D4CA',money:'#3D6A8A',feel:'#A8473B',ochre:'#B8862B'};
+function el(t,a={},p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a={}){const t=el('text',Object.assign({x,y,fill:C.ink},a),p);t.textContent=s;return t}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lerp=(a,b,t)=>a+(b-a)*t;
+const STATIC=/static/.test(location.search);
+function tween(d,fn){if(STATIC||!(d>0)){fn(1);return}const t0=performance.now();(function f(n){const t=Math.min(1,Math.max(0,(n-t0)/d));fn(ease(t));if(t<1)requestAnimationFrame(f)})(t0)}
+function setA(e,o){for(const k in o)e.setAttribute(k,o[k])}
+function anim(e,to,d=600){const fr={};for(const k in to)fr[k]=parseFloat(e.getAttribute(k)||0);if(!d||STATIC){setA(e,to);return}tween(d,t=>{for(const k in to)e.setAttribute(k,lerp(fr[k],to[k],t))})}
+function show(e,on,delay=0){e.style.transition=STATIC?'none':`opacity .45s ${on?delay:0}ms`;e.style.opacity=on?1:0}
+function lines(t,x,arr,lh=46){t.textContent='';let gap=0;arr.forEach((s,i)=>{if(!s){gap+=lh;return}const ts=el('tspan',{x,dy:i?lh+gap:0},t);gap=0;ts.textContent=s})}
+// term label: bold text with a thin underline, always the same look
+function term(p,x,y,s,a={}){const g=el('g',{opacity:0},p);const t=txt(g,x,y,s,Object.assign({'font-size':28,'font-weight':700},a));
+  const w=s.length*(a['font-size']||28)*.5;const anc=a['text-anchor'];const x0=anc==='middle'?x-w/2:anc==='end'?x-w:x;
+  const u=el('line',{x1:x0,y1:y+8,x2:x0+w,y2:y+8,stroke:a.fill||C.ink,'stroke-width':2},g);TERMS.push([t,u,anc]);return g}
+const TERMS=[];
+function fixTerms(){TERMS.forEach(([t,u,anc])=>{const w=t.getComputedTextLength();if(!w)return;const x=+t.getAttribute('x');const x0=anc==='middle'?x-w/2:anc==='end'?x-w:x;setA(u,{x1:x0,x2:x0+w})})}
+
+// deck
+const slides=[...document.querySelectorAll('.slide')];let cur=0,step=0,RUN=0;const H={},R={};
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);document.getElementById('stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+function render(){slides.forEach((s,i)=>s.classList.toggle('active',i===cur));const s=slides[cur];
+  if(H[s.id])H[s.id](step);const a=s.querySelector('aside');document.getElementById('notes').innerHTML=a?a.innerHTML:''}
+function go(c,st){cur=c;step=0;if(R[slides[c].id])R[slides[c].id]();render();for(let i=1;i<=st;i++){step=i;render()}}
+function next(){if(step<+slides[cur].dataset.steps-1){step++;render()}else if(cur<slides.length-1)go(cur+1,0)}
+function prev(){if(step>0){step--;render()}else if(cur>0)go(cur-1,+slides[cur-1].dataset.steps-1)}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+  if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(e.key==='n'||e.key==='N'){const n=document.getElementById('notes');n.style.display=n.style.display==='block'?'none':'block'}});
+document.addEventListener('click',e=>{if(e.target.closest('input,#notes'))return;e.clientX<innerWidth*.25?prev():next()});
+
+// risk box: width = probability, height = how bad
+function Box(g,o){
+  const b={o,g:el('g',{},g)};
+  b.r=el('rect',{x:o.x,y:o.base,width:0,height:0,fill:o.color,'fill-opacity':.85,stroke:o.color,'stroke-width':2},b.g);
+  b.hLab=txt(b.g,o.x-14,o.base,'',{'text-anchor':'end','font-size':o.fs||26,'font-weight':600});
+  b.wLab=txt(b.g,o.x,o.base+36,'',{'text-anchor':'middle','font-size':o.fs?o.fs-2:24,fill:C.dim});
+  b.aLab=txt(b.g,o.x,o.base,'',{'text-anchor':'middle','font-size':34,'font-weight':700,fill:'#fff'});
+  b.name=txt(b.g,o.x,o.base+(o.fs?62:78),o.name||'',{'font-size':o.fs||28,'font-weight':700});
+  b.set=function(st,d=600){
+    const W=st.w*o.PW,Hh=st.h*o.PX;anim(b.r,{width:W,height:Hh,y:o.base-Hh},d);
+    b.r.setAttribute('fill-opacity',st.fillOp??.85);
+    b.hLab.textContent=st.hText||'';setA(b.hLab,{y:o.base-Hh/2+9});
+    b.wLab.textContent=st.wText||'';setA(b.wLab,{x:o.x+W/2});
+    b.aLab.textContent=st.aText||'';setA(b.aLab,{x:o.x+W/2,y:o.base-Hh/2+12})};
+  return b}
+function axis(g,x0,base,x1){return el('line',{x1:x0,y1:base,x2:x1,y2:base,stroke:C.dim,'stroke-width':2},g)}
+function bracket(g,x1,y1,x2,y2,top,col=C.ochre){return el('path',{d:`M${x1} ${y1} L${x1} ${top} L${x2} ${top} L${x2} ${y2}`,fill:'none',stroke:col,'stroke-width':3},g)}
+
+// ---- game ----
+function gameVals(){return{feel:+document.getElementById('in-feel').value||0,money:+document.getElementById('in-money').value||0}}
+['in-feel','in-money'].forEach(id=>{const i=document.getElementById(id);
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='Escape')e.target.blur()});
+  i.addEventListener('input',()=>{document.getElementById('game-foot').textContent='Live results entered.'})});
+
+// ---- EV ----
+(function(){
+  const g=document.getElementById('ev-g');const base=500,PW=1000,PX=16;
+  axis(g,120,base,1300);
+  const ghost=el('rect',{x:260,y:base-20*PX,width:PW,height:20*PX,fill:'none',stroke:C.money,'stroke-width':2,'stroke-dasharray':'8 6',opacity:0},g);
+  const A=Box(g,{x:260,base,PW,PX,color:C.money,name:'A'}),B=Box(g,{x:840,base,PW,PX,color:C.money,name:'B'});
+  const side=txt(g,1000,190,'',{'font-size':30,'font-weight':600});
+  const f1=el('g',{opacity:0},g);
+  txt(f1,1000,330,'probability × outcome',{'font-size':30});
+  const ev=term(g,1000,380,'= expected value (EV)',{'font-size':30});
+  const emo=el('g',{opacity:0},g);txt(emo,1000,440,'+ feeling?',{'font-size':32,'font-weight':700,fill:C.ochre});
+  R['sl-ev']=()=>{A.set({w:0,h:0},0);B.set({w:0,h:0},0);[ghost,f1,ev,emo,B.name].forEach(e=>e.style.opacity=0);side.textContent=''};
+  H['sl-ev']=s=>{show(ghost,s===1);show(B.name,s>=3);show(f1,s>=5);show(ev,s>=5,300);show(emo,s>=6);
+    const aL={hText:'lose 20 CHF',wText:'15% probability'};
+    if(s===0)A.set({w:1,h:20,hText:'lose 20 CHF',wText:'if certain: 100%',aText:'20'});
+    if(s===1)A.set(Object.assign({w:.15,h:20,fillOp:.12},aL));
+    if(s>=2)A.set(Object.assign({w:.15,h:20,aText:'3.0'},aL));
+    if(s>=3)B.set({w:.10,h:25,hText:'lose 25 CHF',wText:'10% probability',aText:'2.5'});else B.set({w:0,h:0});
+    lines(side,1000,s===2||s===3?['Area = average loss']:s>=4?['Smaller average loss:','B is the better bet']:[])};
+})();
+
+// ---- WTP ----
+(function(){
+  const g=document.getElementById('wtp-g');
+  const AX=820,Z=300,S=5,Y=430;
+  el('line',{x1:AX,y1:90,x2:AX,y2:560,stroke:C.dim,'stroke-width':2},g);
+  el('line',{x1:AX-80,y1:Z,x2:AX+80,y2:Z,stroke:C.dim,'stroke-width':2},g);
+  txt(g,AX,70,'CHF',{'text-anchor':'middle','font-size':24,fill:C.dim});
+  txt(g,AX-92,Z+8,'0',{'text-anchor':'end','font-size':24,fill:C.dim});
+  el('rect',{x:40,y:Y-55,width:300,height:110,rx:8,fill:C.feel},g);
+  txt(g,190,Y-4,'fever',{'text-anchor':'middle','font-size':34,'font-weight':700,fill:'#fff'});
+  txt(g,190,Y+32,'for sure',{'text-anchor':'middle','font-size':24,fill:'#fff'});
+  const ar=el('g',{opacity:0},g);
+  const ln=el('line',{x1:360,y1:Y,x2:360,y2:Y,stroke:C.ink,'stroke-width':3},ar);
+  el('path',{d:'M756 '+Y+' l-16 -9 l0 18 Z',fill:C.ink},ar);
+  txt(ar,550,Y-20,'How much extra to avoid it?',{'text-anchor':'middle','font-size':26,'font-weight':600});
+  const tok=el('rect',{x:40,y:Y-55,width:300,height:110,rx:8,fill:C.feel,opacity:0},g);
+  const val=el('g',{opacity:0},g);
+  txt(val,AX+70,Z+50,'−20 CHF',{'font-size':34,'font-weight':700,fill:C.money});
+  const wtp=term(g,AX+70,Z+92,'willingness to pay (WTP)',{'font-size':24});
+  const col=el('g',{opacity:0},g);const X=1190;
+  txt(col,X,200,'Side effects',{'font-size':24,fill:C.dim});
+  lines(txt(col,X,240,'',{'font-size':28,'font-weight':700,fill:C.feel}),X,['15% probability:','fever'],40);
+  txt(col,X,350,'=',{'font-size':44,'font-weight':700});
+  txt(col,X,400,'Money',{'font-size':24,fill:C.dim});
+  lines(txt(col,X,440,'',{'font-size':28,'font-weight':700,fill:C.money}),X,['15% probability:','lose 20 CHF'],40);
+  lines(txt(col,X,560,'',{'font-size':28,'font-weight':700}),X,['Same person,','same worth.'],40);
+  let st=-1;
+  R['sl-wtp']=()=>{st=-1;setA(ln,{x2:360});tok.setAttribute('opacity',0);[ar,val,wtp,col].forEach(e=>e.style.opacity=0)};
+  H['sl-wtp']=s=>{
+    show(ar,s>=1);show(val,s>=1,500);show(wtp,s>=1,1300);show(col,s>=2);
+    if(s>=1&&st<1){anim(ln,{x2:740},700);setA(tok,{x:40,y:Y-55,width:300,height:110,rx:8,opacity:1,fill:C.feel});
+      tok.style.transition=STATIC?'none':'fill .7s';requestAnimationFrame(()=>tok.setAttribute('fill',C.money));if(STATIC)tok.setAttribute('fill',C.money);
+      anim(tok,{x:AX-45,y:Z,width:90,height:20*S,rx:0},800)}
+    if(s<1){setA(ln,{x2:360});tok.setAttribute('opacity',0)}
+    st=s};
+})();
+
+// ---- FEEL ----
+(function(){
+  const g=document.getElementById('feel-g');const base=520,W=150;
+  const rg=el('g',{},g);rg.style.opacity=0;rg.style.transition='opacity .5s';axis(g,120,base,520);axis(rg,720,base,1120);
+  txt(g,120,110,'price (CHF)',{'font-size':26,fill:C.dim});
+  const upT=txt(g,720,110,'how upset (1–10)',{'font-size':26,fill:C.dim,opacity:0});
+  const mk=(x,c,lab,pp=g)=>{const r=el('rect',{x,y:base,width:W,height:0,fill:c},g);
+    txt(pp,x+W/2,base+40,lab,{'text-anchor':'middle','font-size':26,'font-weight':700,fill:c});
+    const v=txt(g,x+W/2,base,'',{'text-anchor':'middle','font-size':30,'font-weight':700,fill:c});return{r,v}};
+  const pm=mk(150,C.money,'its price'),pf=mk(340,C.feel,'fever');
+  const um=mk(750,C.money,'its price',rg),uf=mk(940,C.feel,'fever',rg);
+  const same=txt(g,320,180,'same WTP',{'text-anchor':'middle','font-size':30,'font-weight':700});
+  const cap=el('rect',{x:940,y:base,width:W,height:0,fill:C.ochre,opacity:0},g);
+  const capL=txt(g,1110,0,'',{'font-size':30,'font-weight':700,fill:C.ochre});
+  const tP=term(g,825,base+90,'affect-poor',{'text-anchor':'middle','font-size':26,fill:C.money});
+  const tR=term(g,1015,base+90,'affect-rich',{'text-anchor':'middle','font-size':26,fill:C.feel});
+  const P=16,U=60;
+  function bar(b,h,label){anim(b.r,{height:h,y:base-h});b.v.textContent=label;setA(b.v,{y:base-h-14})}
+  R['sl-feel']=()=>{[pm,pf,um,uf].forEach(b=>setA(b.r,{height:0,y:base}));setA(cap,{height:0,y:base});[cap,tP,tR,rg].forEach(e=>e.style.opacity=0)};
+  H['sl-feel']=s=>{rg.style.opacity=s>=1?1:0;
+    bar(pm,20*P,'');bar(pf,20*P,'');
+    upT.style.opacity=s>=1?1:0;bar(um,s>=1?3.88*U:0,s>=1?'3.88':'');bar(uf,s>=1?5.03*U:0,s>=1?'5.03':'');
+    if(s>=2){setA(cap,{y:base-5.03*U,height:1.15*U});show(cap,1);lines(capL,1110,['+1.15','extra feeling'],38);setA(capL,{y:base-5.03*U+30})}
+    else{show(cap,0);capL.textContent=''}
+    show(tP,s>=3);show(tR,s>=3,300)};
+})();
+
+// ---- GAP ----
+(function(){
+  const g=document.getElementById('gap-g');
+  const PW=1100,PX=7,b1=230,b2=570;
+  txt(g,60,40,'money',{'font-size':26,'font-weight':700,fill:C.money});
+  txt(g,60,350,'side effects',{'font-size':26,'font-weight':700,fill:C.feel});
+  const mA=Box(g,{x:120,base:b1,PW,PX,color:C.money,name:'A',fs:22}),mB=Box(g,{x:350,base:b1,PW,PX,color:C.money,name:'B',fs:22});
+  const fA=Box(g,{x:120,base:b2,PW,PX,color:C.feel,name:'A',fs:22}),fB=Box(g,{x:350,base:b2,PW,PX,color:C.feel,name:'B',fs:22});
+  txt(g,600,330,'=',{'font-size':48,'font-weight':700});
+  txt(g,600,370,'own WTP',{'font-size':22,fill:C.dim});
+  const X0=760,BW=120,BB=560,SY=4.2;
+  axis(g,X0-20,BB,1390);
+  const hdr=txt(g,1065,40,'chose the better bet (higher EV), %',{'text-anchor':'middle','font-size':24,fill:C.dim,opacity:0});
+  const ask=txt(g,X0,300,'What do you expect?',{'font-size':40,'font-weight':700});
+  const bars=[[C.money,X0],[C.feel,X0+BW+10],[C.money,X0+330],[C.feel,X0+330+BW+10]].map(([c,x])=>{
+    const r=el('rect',{x,y:BB,width:BW,height:0,fill:c},g);const t=txt(g,x+BW/2,BB,'',{'text-anchor':'middle','font-size':32,'font-weight':700,fill:c});return{r,t}});
+  bars[0].dec=bars[1].dec=true;
+  const sL=txt(g,X0+BW+5,BB+40,'study',{'text-anchor':'middle','font-size':26,'font-weight':600,opacity:0});
+  const gL=txt(g,X0+330+BW+5,BB+40,'our game (picked B)',{'text-anchor':'middle','font-size':26,'font-weight':600,opacity:0});
+  const top=BB-61*SY-60;
+  const br=el('g',{opacity:0},g);bracket(br,X0+BW/2,BB-61*SY-48,X0+BW*1.5+10,BB-49.4*SY-48,top);
+  txt(br,X0+BW+5,top-14,'−11.6 points',{'text-anchor':'middle','font-size':28,'font-weight':700,fill:C.ochre});
+  const gapT=term(g,X0+BW+5,top-62,'affect gap',{'text-anchor':'middle','font-size':32});
+  function setBar(b,v,on){const h=on?v*SY:0;anim(b.r,{height:h,y:BB-h});b.t.textContent=on?(b.dec?v.toFixed(1):v)+'%':'';setA(b.t,{y:BB-h-12})}
+  R['sl-gap']=()=>{bars.forEach(b=>setA(b.r,{height:0,y:BB}));
+    mA.set({w:.15,h:20,wText:'15%'},0);mB.set({w:.10,h:25,wText:'10%'},0);fA.set({w:.15,h:20,wText:'15%'},0);fB.set({w:.10,h:25,wText:'10%'},0);[br,gapT].forEach(e=>e.style.opacity=0)};
+  H['sl-gap']=s=>{const gv=gameVals();
+    show(ask,s===0);show(hdr,s>=1);show(sL,s>=1);
+    setBar(bars[0],61.0,s>=1);setBar(bars[1],49.4,s>=2);show(br,s>=2,400);show(gapT,s>=3);
+    setBar(bars[2],gv.money,s>=4);setBar(bars[3],gv.feel,s>=4);show(gL,s>=4)};
+})();
+
+// ---- GAINS ----
+(function(){
+  const g=document.getElementById('gains-g');
+  const AX=640,Z=440,S=4,Y=210;
+  el('line',{x1:AX,y1:120,x2:AX,y2:520,stroke:C.dim,'stroke-width':2},g);
+  el('line',{x1:AX-70,y1:Z,x2:AX+70,y2:Z,stroke:C.dim,'stroke-width':2},g);
+  txt(g,AX,100,'CHF',{'text-anchor':'middle','font-size':24,fill:C.dim});
+  txt(g,AX-82,Z+8,'0',{'text-anchor':'end','font-size':24,fill:C.dim});
+  el('rect',{x:20,y:Y-55,width:260,height:110,rx:8,fill:C.feel},g);
+  txt(g,150,Y-4,'sea view',{'text-anchor':'middle','font-size':34,'font-weight':700,fill:'#fff'});
+  txt(g,150,Y+32,'on holiday',{'text-anchor':'middle','font-size':24,fill:'#fff'});
+  const ar=el('g',{opacity:0},g);
+  const ln=el('line',{x1:300,y1:Y,x2:300,y2:Y,stroke:C.ink,'stroke-width':3},ar);
+  el('path',{d:'M586 '+Y+' l-16 -9 l0 18 Z',fill:C.ink},ar);
+  txt(ar,440,Y-20,'What would you pay to get it?',{'text-anchor':'middle','font-size':24,'font-weight':600});
+  const tok=el('rect',{x:20,y:Y-55,width:260,height:110,rx:8,fill:C.feel,opacity:0},g);
+  const val=el('g',{opacity:0},g);
+  txt(val,AX+55,Z-100,'+50 CHF',{'font-size':32,'font-weight':700,fill:C.money});
+  txt(val,AX+55,Z-66,'median WTP',{'font-size':22,fill:C.dim});
+  // choice bars
+  const X0=930,BW=140,BB=560,SY=4.2;
+  const ch=el('g',{opacity:0},g);
+  axis(ch,X0-20,BB,1380);
+  txt(ch,1140,40,'chose the better bet (higher EV), %',{'text-anchor':'middle','font-size':24,fill:C.dim});
+  [[83.9,C.money,X0,'money'],[70.5,C.feel,X0+BW+20,'hotel extras']].forEach(([v,c,x,l])=>{
+    el('rect',{x,y:BB-v*SY,width:BW,height:v*SY,fill:c},ch);
+    txt(ch,x+BW/2,BB-v*SY-12,v+'%',{'text-anchor':'middle','font-size':32,'font-weight':700,fill:c});
+    txt(ch,x+BW/2,BB+40,l,{'text-anchor':'middle','font-size':26,'font-weight':600,fill:c})});
+  const top=BB-83.9*SY-60;
+  bracket(ch,X0+BW/2,BB-83.9*SY-48,X0+BW*1.5+20,BB-70.5*SY-48,top);
+  txt(ch,X0+BW+10,top-14,'−13.4 points',{'text-anchor':'middle','font-size':28,'font-weight':700,fill:C.ochre});
+  txt(ch,X0+BW+10,top-56,'affect gap',{'text-anchor':'middle','font-size':28,'font-weight':700});
+  let st=-1;
+  R['sl-gains']=()=>{st=-1;setA(ln,{x2:300});tok.setAttribute('opacity',0);[ar,val,ch].forEach(e=>e.style.opacity=0)};
+  H['sl-gains']=s=>{
+    show(ar,s>=1);show(val,s>=1,600);show(ch,s>=2);
+    if(s>=1&&st<1){anim(ln,{x2:570},700);setA(tok,{x:20,y:Y-55,width:260,height:110,rx:8,opacity:1,fill:C.feel});
+      tok.style.transition=STATIC?'none':'fill .7s';requestAnimationFrame(()=>tok.setAttribute('fill',C.money));if(STATIC)tok.setAttribute('fill',C.money);
+      anim(tok,{x:AX-40,y:Z-50*S,width:80,height:50*S,rx:0},800)}
+    if(s<1){setA(ln,{x2:300});tok.setAttribute('opacity',0)}
+    st=s};
+})();
+
+// ---- RULES ----
+(function(){
+  const g=document.getElementById('rules-g');const base=520,PW=2000,PX=15;
+  axis(g,80,base,800);
+  const A=Box(g,{x:140,base,PW,PX,color:C.feel,name:'A: fever'}),B=Box(g,{x:560,base,PW,PX,color:C.feel,name:'B: insomnia'});
+  const ring=el('rect',{fill:'none','stroke-width':5,opacity:0},g);
+  const hA=el('line',{x1:100,x2:800,y1:base-20*PX,y2:base-20*PX,stroke:C.ochre,'stroke-width':3,'stroke-dasharray':'8 6',opacity:0},g);
+  const X=900;
+  const r1=el('g',{},g);txt(r1,X,140,'EV strategy',{'font-size':32,'font-weight':700});
+  txt(r1,X,186,'Smaller average loss wins: B',{'font-size':28});
+  const r2=el('g',{opacity:0},g);
+  lines(txt(r2,X,290,'',{'font-size':28}),X,['Ignore probabilities.','Only ask: how bad can it get?'],40);
+  const r3=el('g',{opacity:0},g);txt(r3,X,390,'Milder worst case wins: A',{'font-size':28,'font-weight':700,fill:C.ochre});
+  const mm=term(g,X,450,'minimax',{'font-size':32});
+  const mmS=el('g',{opacity:0},g);txt(mmS,X+150,450,'= minimize the maximum loss',{'font-size':24,fill:C.dim});
+  const mx=el('g',{opacity:0},g);lines(txt(mx,X,560,'',{'font-size':26}),X,['Good things: pick the best outcome','= maximax'],38);
+  function ringOn(box,w,h,col){setA(ring,{x:box.o.x-15,y:base-h*PX-15,width:w*PW+30,height:h*PX+19,stroke:col});show(ring,1)}
+  R['sl-rules']=()=>{A.set({w:.15,h:20},0);B.set({w:.10,h:25},0);[ring,hA,r2,r3,mm,mmS,mx].forEach(e=>e.style.opacity=0)};
+  H['sl-rules']=s=>{
+    const fo=s>=1?.18:.85;
+    A.set({w:.15,h:20,wText:'15%',aText:s>=1?'':'3.0',fillOp:fo});B.set({w:.10,h:25,wText:'10%',aText:s>=1?'':'2.5',fillOp:fo});
+    r1.style.opacity=s>=1?.35:1;show(r2,s>=1);show(hA,s>=2);show(r3,s>=2);show(mm,s>=3);show(mmS,s>=3,300);show(mx,s>=4);
+    if(s===0)ringOn(B,.10,25,'#8C877E');else if(s>=2)ringOn(A,.15,20,C.ochre);else show(ring,0)};
+})();
+
+// ---- CLASSIFICATION ----
+(function(){
+  const g=document.getElementById('class-g');
+  const ill=el('g',{},g);
+  txt(ill,0,30,'one person (made up)',{'font-size':22,fill:C.dim});
+  const evHit=[1,1,1,1,1,1,0,1,1,1,1,0,1],mmHit=[1,0,0,1,0,0,1,0,0,0,1,1,0];
+  [['EV',evHit,'#8C877E',80],['minimax',mmHit,C.ochre,130]].forEach(([n,hits,c,y])=>{
+    txt(ill,140,y+8,n,{'text-anchor':'end','font-size':26,'font-weight':600});
+    hits.forEach((h,i)=>el('circle',{cx:175+i*38,cy:y,r:14,fill:h?c:'none',stroke:c,'stroke-width':2},ill));
+    txt(ill,175+13*38+10,y+8,hits.reduce((a,b)=>a+b)+' of 13 choices predicted',{'font-size':24,fill:C.dim})});
+  txt(ill,980,108,'Best match: EV',{'font-size':28,'font-weight':700});
+  const X0=200,W=1000,BH=64;
+  const hdr=txt(g,X0,258,'best-matching rule, % of people',{'font-size':24,fill:C.dim,opacity:0});
+  const cols=['#8C877E',C.ochre,'#D9D4CA'],names=['EV','minimax','guessing'];
+  function mkBar(y,lab,col){const gg=el('g',{opacity:0},g);
+    txt(gg,X0-20,y+BH/2+10,lab,{'text-anchor':'end','font-size':28,'font-weight':700,fill:col});
+    const seg=cols.map((c,i)=>{const r=el('rect',{x:X0,y,width:0,height:BH,fill:c},gg);const t=txt(gg,X0,y+BH/2+10,'',{'text-anchor':'middle','font-size':26,'font-weight':700,fill:i===2?C.ink:'#fff'});return{r,t}});
+    return{gg,seg,y}}
+  const bm=mkBar(280,'money',C.money),bf=mkBar(370,'side effects',C.feel);
+  const leg=el('g',{opacity:0},g);
+  function setBar(b,vals,d=700){let x=X0;vals.forEach((v,i)=>{const w=v/100*W;anim(b.seg[i].r,{x,width:w},d);b.seg[i].t.textContent=w>60?v+'%':'';setA(b.seg[i].t,{x:x+w/2});
+      if(b===bf&&i<3)setA(legT[i],{x:x+w/2});x+=w})}
+  const legT=names.map((n,i)=>txt(leg,0,480,n,{'text-anchor':'middle','font-size':24,fill:i===1?C.ochre:C.dim,'font-weight':600}));
+  const note=el('g',{opacity:0},g);
+  txt(note,X0,560,'Guessing about the same: people switch rules.',{'font-size':28,'font-weight':700});
+  txt(note,X0,606,'Hotel extras: same switch, to maximax (4% → 39%).',{'font-size':26,fill:C.dim});
+  R['sl-class']=()=>{[hdr,bm.gg,bf.gg,leg,note].forEach(e=>e.style.opacity=0);setBar(bm,[0,0,0],0);setBar(bf,[0,0,0],0)};
+  H['sl-class']=s=>{
+    ill.style.opacity=s>=1?.35:1;show(hdr,s>=1);show(bm.gg,s>=1);
+    setBar(bm,s>=1?[60,5,35]:[0,0,0]);
+    show(bf.gg,s>=2);show(leg,s>=2);
+    if(s>=2){if(STATIC||s>2)setBar(bf,[30,45,25],s>2?0:700);else{setBar(bf,[60,5,35],0);setTimeout(()=>setBar(bf,[30,45,25],900),350)}}
+    show(note,s>=3)};
+})();
+
+// ---- SEARCH ----
+(function(){
+  const g=document.getElementById('search-g');
+  const BW=170,BH=80;
+  const defs=el('defs',{},g);
+  [['ahG','#8C877E'],['ahO',C.ochre]].forEach(([id,c])=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0 L10 5 L0 10 Z',fill:c},m)});
+  txt(g,0,24,'Mouselab: every value hidden, click to open',{'font-size':26,fill:C.dim});
+  function grid(x0,y0,cap){
+    const G={g:el('g',{},g),cells:{}};
+    [['Drug A',0],['Drug B',1]].forEach(([n,i])=>txt(G.g,x0+i*(BW+80)+BW/2,y0-18,n,{'text-anchor':'middle','font-size':26,'font-weight':700}));
+    [['probability',0],['side effect',1]].forEach(([n,j])=>txt(G.g,x0-16,y0+j*(BH+60)+BH/2+9,n,{'text-anchor':'end','font-size':24}));
+    const vals={A0:'15%',A1:'fever',B0:'10%',B1:'insomnia'};
+    ['A','B'].forEach((c,i)=>[0,1].forEach(j=>{const x=x0+i*(BW+80),y=y0+j*(BH+60);
+      const r=el('rect',{x,y,width:BW,height:BH,rx:6,fill:'#E8E3DA',stroke:C.line,'stroke-width':2},G.g);
+      const t=txt(G.g,x+BW/2,y+BH/2+10,'?',{'text-anchor':'middle','font-size':30,'font-weight':700,fill:C.dim});
+      G.cells[c+j]={x,y,r,t,v:vals[c+j]}}));
+    G.badges=el('g',{},G.g);G.arrows=el('g',{},G.g);return G}
+  const L=grid(190,110),Rg=grid(900,110);
+  function open(G,k,on){const c=G.cells[k];c.r.setAttribute('fill',on?'#fff':'#E8E3DA');c.r.setAttribute('stroke',on?C.ink:C.line);c.t.textContent=on?c.v:'?';
+    c.t.setAttribute('fill',on?(k[1]==='1'?C.feel:C.ink):C.dim)}
+  function badge(G,k,n,col){const c=G.cells[k];const b=el('g',{},G.badges);el('circle',{cx:c.x+BW,cy:c.y,r:16,fill:col},b);txt(b,c.x+BW,c.y+7,n,{'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#fff'})}
+  function arrow(G,x1,y1,x2,y2,col,mk,delay){const l=el('line',{x1,y1,x2:x1,y2:y1,stroke:col,'stroke-width':3,'marker-end':`url(#${mk})`},G.arrows);
+    if(STATIC){setA(l,{x2,y2});return}const id=RUN;setTimeout(()=>{if(id===RUN)anim(l,{x2,y2},350)},delay)}
+  function seq(G,order,col,mk,arrowsXY){G.badges.textContent='';G.arrows.textContent='';Object.keys(G.cells).forEach(k=>open(G,k,false));
+    const id=RUN;order.forEach((k,i)=>{const f=()=>{if(id!==RUN)return;open(G,k,true);badge(G,k,i+1,col)};STATIC?f():setTimeout(f,i*450)});
+    arrowsXY.forEach((a,i)=>arrow(G,...a,col,mk,i*450+220))}
+  const A0=L.cells.A0,A1=L.cells.A1,B0=L.cells.B0,B1=L.cells.B1;
+  const altArrows=[[A0.x+BW/2,A0.y+BH,A1.x+BW/2,A1.y-4],[A1.x+BW+6,A1.y+BH/2,B0.x-6,B0.y+BH/2],[B0.x+BW/2,B0.y+BH,B1.x+BW/2,B1.y-4]];
+  const RA1=Rg.cells.A1,RB1=Rg.cells.B1;
+  const dimArrows=[[RA1.x+BW,RA1.y+BH/2,RB1.x-4,RB1.y+BH/2]];
+  const lt=el('g',{opacity:0},g);lines(txt(lt,190,420,'',{'font-size':26}),190,['Drug by drug: probability with outcome','→ fits EV'],38);
+  const altT=term(g,190,530,'alternative-wise search',{'font-size':30});
+  const rt=el('g',{opacity:0},g);lines(txt(rt,900,420,'',{'font-size':26}),900,['Row by row: outcomes only','→ fits minimax'],38);
+  const dimT=term(g,900,530,'dimension-wise search',{'font-size':30,fill:C.ochre});
+  const ask=txt(g,700,640,'With side effects: what do you expect?',{'text-anchor':'middle','font-size':36,'font-weight':700,opacity:0});
+  let st=-1;
+  R['sl-search']=()=>{st=-1;RUN++;[L,Rg].forEach(G=>{G.badges.textContent='';G.arrows.textContent='';Object.keys(G.cells).forEach(k=>open(G,k,false))});[lt,altT,rt,dimT,ask].forEach(e=>e.style.opacity=0);Rg.g.style.opacity=.35};
+  H['sl-search']=s=>{
+    if(s>=1&&st<1)seq(L,['A0','A1','B0','B1'],'#8C877E','ahG',altArrows);
+    if(s<st)RUN++;if(s<1){L.badges.textContent='';L.arrows.textContent='';Object.keys(L.cells).forEach(k=>open(L,k,false))}
+    Rg.g.style.opacity=s>=3?1:.35;
+    if(s>=3&&st<3)seq(Rg,['A1','B1'],C.ochre,'ahO',dimArrows);
+    if(s<3){Rg.badges.textContent='';Rg.arrows.textContent='';Object.keys(Rg.cells).forEach(k=>open(Rg,k,false))}
+    show(lt,s>=1,STATIC?0:1500);show(altT,s>=2);show(rt,s>=3,STATIC?0:900);show(dimT,s>=4);show(ask,s>=5);st=s};
+})();
+
+// ---- LOOKS ----
+(function(){
+  const g=document.getElementById('looks-g');const X0=330,K=95,BH=40;
+  const rows=[['probability boxes',5.53,4.00,120],['outcome boxes',5.58,4.46,260]];
+  const leg=el('g',{},g);
+  el('rect',{x:X0,y:30,width:24,height:24,fill:C.money},leg);txt(leg,X0+34,50,'money',{'font-size':24,fill:C.money,'font-weight':700});
+  const lf=el('g',{opacity:0},g);el('rect',{x:X0+160,y:30,width:24,height:24,fill:C.feel},lf);txt(lf,X0+194,50,'side effects',{'font-size':24,fill:C.feel,'font-weight':700});
+  const B=rows.map(([n,m,f,y])=>{txt(g,X0-20,y+BH+8,n,{'text-anchor':'end','font-size':28});
+    const rm=el('rect',{x:X0,y,width:m*K,height:BH,fill:C.money},g);txt(g,X0+m*K+12,y+30,m.toFixed(1),{'font-size':26,'font-weight':700,fill:C.money});
+    const rf=el('rect',{x:X0,y:y+BH+8,width:0,height:BH,fill:C.feel},g);const tf=txt(g,0,y+BH+38,'',{'font-size':26,'font-weight':700,fill:C.feel});
+    const d=txt(g,0,y+BH+38,'',{'font-size':26,'font-weight':700,fill:C.ochre});return{m,f,rf,tf,d}});
+  const most=txt(g,X0+620,190,'',{'font-size':28,'font-weight':700,fill:C.ochre});
+  const tot=el('g',{opacity:0},g);const TK=48,ty=420;
+  txt(tot,X0-20,ty+BH+8,'all boxes',{'text-anchor':'end','font-size':28});
+  el('rect',{x:X0,y:ty,width:11.12*TK,height:BH,fill:C.money},tot);txt(tot,X0+11.12*TK+12,ty+30,'11.1',{'font-size':26,'font-weight':700,fill:C.money});
+  el('rect',{x:X0,y:ty+BH+8,width:8.47*TK,height:BH,fill:C.feel},tot);txt(tot,X0+8.47*TK+12,ty+BH+38,'8.5',{'font-size':26,'font-weight':700,fill:C.feel});
+  txt(tot,X0+11.12*TK+100,ty+BH+8,'about a quarter fewer',{'font-size':26,fill:C.dim});
+  const pat=el('g',{opacity:0},g);txt(pat,X0,640,'Search: less alternative-wise, more dimension-wise, like minimax.',{'font-size':28,'font-weight':700});
+  R['sl-looks']=()=>{B.forEach(b=>{setA(b.rf,{width:0});b.tf.textContent='';b.d.textContent=''});[lf,tot,pat].forEach(e=>e.style.opacity=0);most.textContent=''};
+  H['sl-looks']=s=>{show(lf,s>=1);
+    B.forEach(b=>{const w=s>=1?b.f*K:0;anim(b.rf,{width:w});b.tf.textContent=s>=1?b.f.toFixed(1):'';setA(b.tf,{x:X0+w+12});
+      b.d.textContent=s>=1?'−'+(b.m-b.f).toFixed(1):'';setA(b.d,{x:X0+w+70})});
+    lines(most,X0+620,s>=1?['Probabilities','drop the most']:[],38);
+    show(tot,s>=2);show(pat,s>=3)};
+})();
+
+// ---- NEGLECT ----
+(function(){
+  const g=document.getElementById('neglect-g');const base=460,PW=2400,PX=15;
+  axis(g,100,base,1300);
+  const A=Box(g,{x:260,base,PW,PX,color:C.feel,name:'A: fever'}),B=Box(g,{x:760,base,PW,PX,color:C.feel,name:'B: insomnia'});
+  const ring=el('rect',{fill:'none',stroke:C.ochre,'stroke-width':5,opacity:0},g);
+  const note=txt(g,1080,180,'',{'font-size':28,'font-weight':600});
+  const pn=term(g,100,600,'probability neglect',{'font-size':34});
+  const pnS=el('g',{opacity:0},g);txt(pnS,460,600,'seen in: switch to minimax, fewer looks at probabilities',{'font-size':24,fill:C.dim});
+  const q=el('g',{opacity:0},g);txt(q,100,652,'More often, not always: 45% followed minimax with side effects.',{'font-size':26});
+  R['sl-neglect']=()=>{show(ring,0);A.set({w:.15,h:20},0);B.set({w:.10,h:25},0);[pn,pnS,q].forEach(e=>e.style.opacity=0)};
+  H['sl-neglect']=s=>{
+    if(s===0){A.set({w:.15,h:20,wText:'15%',aText:'3.0'});B.set({w:.10,h:25,wText:'10%',aText:'2.5'});show(ring,0);lines(note,1080,['EV: B'])}
+    else{A.set({w:.125,h:20,wText:'probability ignored'});B.set({w:.125,h:25,wText:'probability ignored'});
+      setA(ring,{x:245,y:base-20*PX-15,width:.125*PW+30,height:20*PX+19});show(ring,1);lines(note,1080,['Same width.','Only how bad counts.','A wins.'])}
+    show(pn,s>=2);show(pnS,s>=2,300);show(q,s>=3)};
+})();
+
+// ---- CPT shared ----
+const wfun=(p,ga,de)=>{p=Math.min(Math.max(p,1e-6),1-1e-6);const a=de*Math.pow(p,ga);return a/(a+Math.pow(1-p,ga))};
+function CptPlot(g){
+  const X0=130,Y0=520,L=440,P={};
+  el('rect',{x:X0,y:Y0-L,width:L,height:L,fill:'none',stroke:C.line},g);
+  txt(g,X0,Y0+32,'0',{'text-anchor':'middle','font-size':20,fill:C.dim});txt(g,X0+L,Y0+32,'1',{'text-anchor':'middle','font-size':20,fill:C.dim});
+  txt(g,X0-12,Y0-L+6,'1',{'text-anchor':'end','font-size':20,fill:C.dim});txt(g,X0-12,Y0+6,'0',{'text-anchor':'end','font-size':20,fill:C.dim});
+  txt(g,X0+L/2,Y0+60,'probability',{'text-anchor':'middle','font-size':26,fill:C.dim});
+  txt(g,X0-50,Y0-L/2,'decision weight',{'text-anchor':'middle','font-size':26,fill:C.dim,transform:`rotate(-90 ${X0-50} ${Y0-L/2})`});
+  [.1,.9].forEach(p=>txt(g,X0+p*L,Y0+32,(p*100)+'%',{'text-anchor':'middle','font-size':20,fill:C.ochre,'font-weight':700}));
+  P.diag=el('line',{x1:X0,y1:Y0,x2:X0+L,y2:Y0-L,stroke:C.line,'stroke-width':2},g);
+  P.ghost=el('path',{fill:'none',stroke:C.money,'stroke-width':2,'stroke-dasharray':'6 6',opacity:0},g);
+  P.curve=el('path',{fill:'none',stroke:C.ink,'stroke-width':5},g);
+  P.dots=[.1,.9].map(p=>({p,v:el('line',{stroke:C.ochre,'stroke-width':2,'stroke-dasharray':'5 5'},g),h:el('line',{stroke:C.ochre,'stroke-width':2,'stroke-dasharray':'5 5'},g),d:el('circle',{r:9,fill:C.ochre},g)}));
+  P.bx=[.1,.9].map((p,i)=>{const y=110+i*190;txt(g,720,y-14,(p*100)+'% probability counts as',{'font-size':24,fill:C.dim});
+    const r=el('rect',{x:720,y,width:0,height:100},g);const v=txt(g,0,y+64,'',{'font-size':30,'font-weight':700});return{p,r,v}});
+  P.path=(ga,de)=>{let d='';for(let i=0;i<=200;i++){const p=i/200;d+=(i?'L':'M')+(X0+p*L).toFixed(1)+' '+(Y0-wfun(p,ga,de)*L).toFixed(1)}return d};
+  P.draw=(ga,de,col)=>{P.curve.setAttribute('d',P.path(ga,de));P.curve.setAttribute('stroke',col);
+    P.dots.forEach(q=>{const cy=Y0-wfun(q.p,ga,de)*L,cx=X0+q.p*L;setA(q.d,{cx,cy});setA(q.v,{x1:cx,y1:Y0,x2:cx,y2:cy});setA(q.h,{x1:cx,y1:cy,x2:X0,y2:cy})});
+    P.bx.forEach(b=>{const v=wfun(b.p,ga,de);setA(b.r,{width:Math.max(4,v*560),fill:col});setA(b.v,{x:734+Math.max(4,v*560)});b.v.textContent=v.toFixed(2)})};
+  P.cur=[1,1];
+  P.to=(tgt,col,d=900)=>{const from=P.cur.slice();tween(d,k=>{const ga=lerp(from[0],tgt[0],k),de=Math.exp(lerp(Math.log(from[1]),Math.log(tgt[1]),k));P.cur=[ga,de];P.draw(ga,de,col)})};
+  P.set=(tgt,col)=>{P.cur=tgt.slice();P.draw(tgt[0],tgt[1],col)};
+  P.X0=X0;P.Y0=Y0;P.L=L;return P}
+const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
+
+// ---- CPT 1 ----
+(function(){
+  const g=document.getElementById('cpt1-g');const P=CptPlot(g);
+  const lbl=txt(g,720,520,'',{'font-size':28,'font-weight':600});
+  const L_=440;const inv=term(g,P.X0+24,P.Y0-L_+44,'inverse S-shape',{'font-size':28,fill:C.money});
+  R['sl-cpt1']=()=>{P.set(CPT.id,C.ink);inv.style.opacity=0};
+  H['sl-cpt1']=s=>{
+    if(s===0){P.to(CPT.id,C.ink);lines(lbl,720,['Face value:','weight = probability'],40)}
+    if(s>=1){P.to(CPT.money,C.money);lines(lbl,720,['Money: small probabilities count more,','large ones less'],40)}
+    show(inv,s>=2)};
+})();
+
+// ---- CPT 2 ----
+(function(){
+  const g=document.getElementById('cpt2-g');const P=CptPlot(g);
+  const lbl=txt(g,720,500,'',{'font-size':28,'font-weight':600});
+  const pn=el('g',{opacity:0},g);
+  el('rect',{x:1210,y:300,width:50,height:110,fill:C.feel,'fill-opacity':.85},pn);el('rect',{x:1280,y:270,width:50,height:140,fill:C.feel,'fill-opacity':.85},pn);
+  txt(pn,1270,440,'= probability neglect',{'text-anchor':'middle','font-size':22,fill:C.dim});
+  const fit=el('g',{opacity:0},g);
+  const open=el('g',{opacity:0},g);
+  R['sl-cpt2']=()=>{P.set(CPT.money,C.money);P.ghost.style.opacity=0;[pn,fit,open].forEach(e=>e.style.opacity=0);P.bx.forEach(b=>b.r.parentNode&&0)};
+  H['sl-cpt2']=s=>{
+    if(s===0){P.to(CPT.money,C.money,0);P.ghost.style.opacity=0;lines(lbl,720,['Money: bent,','90% still counts more'],40)}
+    if(s>=1){P.ghost.setAttribute('d',P.path(...CPT.money));P.ghost.style.opacity=.7;if(s===1)P.to(CPT.feel,C.feel);else P.set(CPT.feel,C.feel)}
+    if(s>=1)lines(lbl,720,s===1?['Side effects: nearly flat.','10% and 90% count the same.']:s===2?['Same weight, whatever the probability','= probability neglect, inside CPT']:[],40);
+    show(pn,false);
+    fitDraw(s);show(open,s>=4)};
+  // model fit panel
+  txt(fit,720,500,'Which fits the choices better?',{'font-size':26,fill:C.dim});
+  txt(fit,720,548,'money:',{'font-size':28,'font-weight':700,fill:C.money});txt(fit,940,548,'CPT clearly better than minimax',{'font-size':28});
+  txt(fit,720,594,'side effects:',{'font-size':28,'font-weight':700,fill:C.feel});txt(fit,940,594,'CPT = minimax, a tie',{'font-size':28});
+  lines(txt(open,720,650,'',{'font-size':28,'font-weight':700,fill:C.ochre}),720,['Different rule or very flat curve? Data can’t tell.']);
+  function fitDraw(s){show(fit,s>=3)}
+})();
+
+// ---- FINDINGS ----
+(function(){
+  const g=document.getElementById('find-g');
+  const items=[['Affect gap','Same worth, strong feeling:','higher EV chosen less'],['Probability neglect','Minimax instead of EV,','fewer looks at probabilities'],['Open question','A different rule, or just','a very flat CPT curve?']];
+  const thumbs=[];
+  items.forEach((it,i)=>{const x=20+i*460;const tg=el('g',{opacity:i===0?1:0},g);thumbs.push(tg);const base=370;
+    if(i===0){el('rect',{x:x+40,y:base-61*3,width:110,height:61*3,fill:C.money},tg);el('rect',{x:x+180,y:base-49.4*3,width:110,height:49.4*3,fill:C.feel},tg);
+      txt(tg,x+95,base-61*3-12,'61%',{'text-anchor':'middle','font-size':28,'font-weight':700,fill:C.money});txt(tg,x+235,base-49.4*3-12,'49%',{'text-anchor':'middle','font-size':28,'font-weight':700,fill:C.feel})}
+    if(i===1){el('rect',{x:x+40,y:base-160,width:100,height:160,fill:C.feel,'fill-opacity':.85},tg);el('rect',{x:x+190,y:base-200,width:100,height:200,fill:C.feel,'fill-opacity':.85},tg);
+      txt(tg,x+165,base+34,'same width',{'text-anchor':'middle','font-size':24,fill:C.dim})}
+    if(i===2){el('rect',{x:x+40,y:base-200,width:250,height:200,fill:'none',stroke:C.line},tg);el('line',{x1:x+40,y1:base,x2:x+290,y2:base-200,stroke:C.line,'stroke-width':2},tg);
+      el('line',{x1:x+40,y1:base-20,x2:x+290,y2:base-20,stroke:C.feel,'stroke-width':6},tg);txt(tg,x+165,base+34,'flat curve',{'text-anchor':'middle','font-size':24,fill:C.dim})}
+    txt(tg,x+40,base+110,it[0],{'font-size':32,'font-weight':700});txt(tg,x+40,base+156,it[1],{'font-size':28});txt(tg,x+40,base+196,it[2],{'font-size':28})});
+  R['sl-find']=()=>thumbs.forEach((t,i)=>t.style.opacity=i===0?1:0);
+  H['sl-find']=s=>thumbs.forEach((t,i)=>show(t,i<=s));
+})();
+
+// ---- REAL LIFE ----
+(function(){
+  const g=document.getElementById('life-g');
+  const rows=[['After 9/11, many drove instead of flying,','although driving is riskier.','Gigerenzer (2004)'],
+              ['Medical treatments: outcomes are not','weighed by their probabilities.','DeKay et al. (2006)']];
+  const R1=rows.map((r,i)=>{const gg=el('g',{opacity:0},g);const y=60+i*170;
+    lines(txt(gg,0,y,'',{'font-size':30}),0,[r[0],r[1]],42);txt(gg,0,y+84,r[2],{'font-size':22,fill:C.dim});return gg});
+  const imp=el('g',{opacity:0},g);
+  txt(imp,0,420,'Implication',{'font-size':30,'font-weight':700,fill:C.ochre});
+  lines(txt(imp,0,466,'',{'font-size':30}),0,['Show probabilities more clearly, not less.'],42);
+  txt(imp,0,510,'The paper’s suggestion; not tested in the study.',{'font-size':22,fill:C.dim});
+  // box B → icon array
+  const X=830,Y=80;
+  const lab=txt(g,X,Y-20,'',{'font-size':26});
+  const box=el('g',{opacity:0},g);el('rect',{x:X+5,y:Y+5,width:510,height:510,fill:'none',stroke:C.line,'stroke-width':2},box);el('rect',{x:X+5,y:Y+5,width:51,height:510,fill:C.feel,'fill-opacity':.85},box);
+  const ic=el('g',{opacity:0},g);const icons=[];
+  for(let i=0;i<100;i++){const x=X+(i%10)*52+26,y=Y+Math.floor(i/10)*52+26,p=el('g',{fill:'#C9C3B8'},ic);el('circle',{cx:x,cy:y-9,r:8},p);el('path',{d:`M${x-13} ${y+19} Q${x} ${y-7} ${x+13} ${y+19} Z`},p);icons.push(p)}
+  [3,17,24,38,45,52,66,71,83,99].forEach(i=>icons[i].setAttribute('fill',C.feel));
+  R['sl-life']=()=>{[...R1,imp,box,ic].forEach(e=>e.style.opacity=0);lab.textContent=''};
+  H['sl-life']=s=>{show(R1[0],1);show(R1[1],s>=1);show(imp,s>=2);
+    show(box,s===2);show(ic,s>=3);lab.textContent=s===2?'Insomnia: 10% of the box':s>=3?'Insomnia: 10 in 100 people':'';
+    if(s>=3)lab.innerHTML='';if(s>=3){lab.textContent='';const a=el('tspan',{},lab);a.textContent='Insomnia: ';const b=el('tspan',{'font-weight':700,fill:C.feel},lab);b.textContent='10 in 100 people'}};
+})();
+
+fixTerms();if(document.fonts)document.fonts.ready.then(fixTerms);
+{const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/);if(m){const c=Math.min(slides.length-1,Math.max(0,+m[1]-1));go(c,Math.min(+(m[2]||0),+slides[c].dataset.steps-1))}else go(0,0)}
+</script>
+</body>
+</html>
