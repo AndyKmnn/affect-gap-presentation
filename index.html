@@ -454,9 +454,11 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
     const r=el('rect',{x,y:BB,width:BW,height:0,fill:c},g);const t=txt(g,x+BW/2,BB,'',{'text-anchor':'middle','font-size':32,'font-weight':700,fill:c});return{r,t}});
   bars[0].dec=bars[1].dec=true;
   const b0H=61.0*SY;
-  const hiBox=el('rect',{x:X0-8,y:BB-b0H-8,width:BW+16,height:b0H+16,fill:'none',stroke:C.dim,'stroke-width':4,opacity:0},g);
-  const fAW=0.15*PW, fAH=20*PX;
-  const hiRedBox=el('rect',{x:120-8,y:b2-fAH-8,width:fAW+16,height:fAH+16,fill:'none',stroke:C.dim,'stroke-width':4,opacity:0},g);
+  const boxAW=0.15*PW, boxAH=20*PX;
+  const hiBox=el('rect',{x:120-8,y:b1-boxAH-8,width:boxAW+16,height:boxAH+16,fill:'none',stroke:C.dim,'stroke-width':4},g);
+  hiBox.style.opacity=0;
+  const hiRedBox=el('rect',{x:120-8,y:b2-boxAH-8,width:boxAW+16,height:boxAH+16,fill:'none',stroke:C.dim,'stroke-width':4},g);
+  hiRedBox.style.opacity=0;
   const sL=txt(g,X0+BW+5,BB+40,'study',{'text-anchor':'middle','font-size':26,'font-weight':600,opacity:0});
   const gL=txt(g,X0+330+BW+5,BB+40,'our game (picked B)',{'text-anchor':'middle','font-size':26,'font-weight':600,opacity:0});
   const top=BB-61*SY-60;
@@ -467,7 +469,7 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   R['sl-gap']=()=>{bars.forEach(b=>setA(b.r,{height:0,y:BB}));
     mA.set({w:.15,h:20,wText:'15%'},0);mB.set({w:.10,h:25,wText:'10%'},0);fA.set({w:.15,h:20,wText:'15%'},0);fB.set({w:.10,h:25,wText:'10%'},0);[br,gapT].forEach(e=>e.style.opacity=0)};
   H['sl-gap']=s=>{const gv=gameVals();
-    show(ask,s===0);show(hdr,s>=1);show(sL,s>=1);show(evA,s>=1);show(evB,s>=1);
+    show(ask,s===0);show(evA,s===1);show(evB,s===1);show(hdr,s>=1);show(sL,s>=1);
     setBar(bars[0],61.0,s>=1);show(hiBox,s>=1);setBar(bars[1],49.4,s>=2);show(hiRedBox,s>=2);show(br,s>=2,400);show(gapT,s>=3);
     setBar(bars[2],gv.money,s>=4);setBar(bars[3],gv.feel,s>=4);show(gL,s>=4)};
 })();
