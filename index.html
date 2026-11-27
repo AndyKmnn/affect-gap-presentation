@@ -429,7 +429,7 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   H['sl-feel']=s=>{rg.style.opacity=s>=1?1:0;
     bar(pm,20*P,'');bar(pf,20*P,'');
     upT.style.opacity=s>=1?1:0;bar(um,s>=1?3.88*U:0,s>=1?'3.88':'');bar(uf,s>=1?5.03*U:0,s>=1?'5.03':'');
-    if(s>=2){setA(cap,{y:base-5.03*U,height:1.15*U});show(cap,1);lines(capL,1110,['+1.15','extra feeling'],38);setA(capL,{y:base-5.03*U+30})}
+    if(s>=2){setA(cap,{y:base-5.03*U,height:1.15*U});show(cap,1);lines(capL,1110,['+1.15','more affect'],38);setA(capL,{y:base-5.03*U+30})}
     else{show(cap,0);capL.textContent=''}
     show(tP,s>=3);show(tR,s>=3,300)};
 })();
