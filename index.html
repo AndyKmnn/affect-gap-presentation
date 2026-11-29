@@ -38,7 +38,7 @@ aside{display:none}
   <div style="position:absolute;top:280px;left:100px">
     <h1>The Affect Gap in Risky Choice</h1>
     <p class="t dim" style="margin-top:28px">Pachur, Hertwig &amp; Wolkewitz (2014)</p>
-    <p class="t dim" style="margin-top:60px;font-size:24px">Andy Kohlmann &amp; Arda · JDM seminar</p>
+    <p class="t dim" style="margin-top:60px;font-size:24px">Andy Kohlmann &amp; Arda Selçuk· JDM seminar</p>
   </div>
 </section>
 
@@ -342,6 +342,8 @@ function Box(g,o){
   return b}
 function axis(g,x0,base,x1){return el('line',{x1:x0,y1:base,x2:x1,y2:base,stroke:C.dim,'stroke-width':2},g)}
 function bracket(g,x1,y1,x2,y2,top,col=C.ochre){return el('path',{d:`M${x1} ${y1} L${x1} ${top} L${x2} ${top} L${x2} ${y2}`,fill:'none',stroke:col,'stroke-width':3},g)}
+function Rect(p,{x,y,w,h,fill='var(--bg)'}){const d=document.createElement('div');d.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${fill};pointer-events:none;transition:opacity .45s`;p.appendChild(d);return d}
+
 
 // ---- game ----
 function gameVals(){return{feel:+document.getElementById('in-feel').value||0,money:+document.getElementById('in-money').value||0}}
@@ -373,7 +375,7 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
 // ---- WTP ----
 (function(){
   const g=document.getElementById('wtp-g');
-  const AX=820,Z=300,S=5,Y=430;
+  const AX=820,Z=300,S=5,Y=350;
   el('line',{x1:AX,y1:90,x2:AX,y2:560,stroke:C.dim,'stroke-width':2},g);
   el('line',{x1:AX-80,y1:Z,x2:AX+80,y2:Z,stroke:C.dim,'stroke-width':2},g);
   txt(g,AX,70,'CHF',{'text-anchor':'middle','font-size':24,fill:C.dim});
@@ -384,7 +386,7 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   const ar=el('g',{opacity:0},g);
   const ln=el('line',{x1:360,y1:Y,x2:360,y2:Y,stroke:C.ink,'stroke-width':3},ar);
   el('path',{d:'M756 '+Y+' l-16 -9 l0 18 Z',fill:C.ink},ar);
-  txt(ar,550,Y-20,'How much extra to avoid it?',{'text-anchor':'middle','font-size':26,'font-weight':600});
+  txt(ar,520,Y-20,'How much extra to avoid it?',{'text-anchor':'middle','font-size':26,'font-weight':600});
   const tok=el('rect',{x:40,y:Y-55,width:300,height:110,rx:8,fill:C.feel,opacity:0},g);
   const val=el('g',{opacity:0},g);
   txt(val,AX+70,Z+50,'−20 CHF',{'font-size':34,'font-weight':700,fill:C.money});
@@ -429,19 +431,23 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   H['sl-feel']=s=>{rg.style.opacity=s>=1?1:0;
     bar(pm,20*P,'');bar(pf,20*P,'');
     upT.style.opacity=s>=1?1:0;bar(um,s>=1?3.88*U:0,s>=1?'3.88':'');bar(uf,s>=1?5.03*U:0,s>=1?'5.03':'');
-    if(s>=2){setA(cap,{y:base-5.03*U,height:1.15*U});show(cap,1);lines(capL,1110,['+1.15','extra feeling'],38);setA(capL,{y:base-5.03*U+30})}
+    if(s>=2){setA(cap,{y:base-5.03*U,height:1.15*U});show(cap,1);lines(capL,1110,['+1.15','more affect'],38);setA(capL,{y:base-5.03*U+30})}
     else{show(cap,0);capL.textContent=''}
     show(tP,s>=3);show(tR,s>=3,300)};
 })();
 
 // ---- GAP ----
 (function(){
+  const sl=document.getElementById('sl-gap');
   const g=document.getElementById('gap-g');
   const PW=1100,PX=7,b1=230,b2=570;
+  const mask = Rect(sl, { x: 450, y: 66, w: 720, h: 65, fill:'#F7F5F0' });
   txt(g,60,40,'money',{'font-size':26,'font-weight':700,fill:C.money});
   txt(g,60,350,'side effects',{'font-size':26,'font-weight':700,fill:C.feel});
   const mA=Box(g,{x:120,base:b1,PW,PX,color:C.money,name:'A',fs:22}),mB=Box(g,{x:350,base:b1,PW,PX,color:C.money,name:'B',fs:22});
   const fA=Box(g,{x:120,base:b2,PW,PX,color:C.feel,name:'A',fs:22}),fB=Box(g,{x:350,base:b2,PW,PX,color:C.feel,name:'B',fs:22});
+  const evA=txt(g,120+0.15*PW/2,b1-20*PX/2,'3.0',{'text-anchor':'middle','dominant-baseline':'central','font-size':28,'font-weight':700,fill:'#fff',opacity:0});
+  const evB=txt(g,350+0.10*PW/2,b1-25*PX/2,'2.5',{'text-anchor':'middle','dominant-baseline':'central','font-size':28,'font-weight':700,fill:'#fff',opacity:0});
   txt(g,600,330,'=',{'font-size':48,'font-weight':700});
   txt(g,600,370,'own WTP',{'font-size':22,fill:C.dim});
   const X0=760,BW=120,BB=560,SY=4.2;
@@ -451,6 +457,13 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   const bars=[[C.money,X0],[C.feel,X0+BW+10],[C.money,X0+330],[C.feel,X0+330+BW+10]].map(([c,x])=>{
     const r=el('rect',{x,y:BB,width:BW,height:0,fill:c},g);const t=txt(g,x+BW/2,BB,'',{'text-anchor':'middle','font-size':32,'font-weight':700,fill:c});return{r,t}});
   bars[0].dec=bars[1].dec=true;
+  const b0H=61.0*SY;
+  const boxBW=0.10*PW, boxBH=25*PX;
+  const hiBox=el('rect',{x:350-8,y:b1-boxBH-8,width:boxBW+16,height:boxBH+16,fill:'none',stroke:C.dim,'stroke-width':4},g);
+  hiBox.style.opacity=0;
+  const boxAW=0.15*PW, boxAH=20*PX;
+  const hiRedBox=el('rect',{x:120-8,y:b2-boxAH-8,width:boxAW+16,height:boxAH+16,fill:'none',stroke:C.dim,'stroke-width':4},g);
+  hiRedBox.style.opacity=0;
   const sL=txt(g,X0+BW+5,BB+40,'study',{'text-anchor':'middle','font-size':26,'font-weight':600,opacity:0});
   const gL=txt(g,X0+330+BW+5,BB+40,'our game (picked B)',{'text-anchor':'middle','font-size':26,'font-weight':600,opacity:0});
   const top=BB-61*SY-60;
@@ -461,8 +474,8 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   R['sl-gap']=()=>{bars.forEach(b=>setA(b.r,{height:0,y:BB}));
     mA.set({w:.15,h:20,wText:'15%'},0);mB.set({w:.10,h:25,wText:'10%'},0);fA.set({w:.15,h:20,wText:'15%'},0);fB.set({w:.10,h:25,wText:'10%'},0);[br,gapT].forEach(e=>e.style.opacity=0)};
   H['sl-gap']=s=>{const gv=gameVals();
-    show(ask,s===0);show(hdr,s>=1);show(sL,s>=1);
-    setBar(bars[0],61.0,s>=1);setBar(bars[1],49.4,s>=2);show(br,s>=2,400);show(gapT,s>=3);
+    show(ask,s===0);show(evA,s>=0);show(evB,s>=0);show(hdr,s>=1);show(sL,s>=1);
+    setBar(bars[0],61.0,s>=1);show(hiBox,s>=1);setBar(bars[1],49.4,s>=2);show(hiRedBox,s>=2);show(br,s>=2,400);show(mask, s< 2);show(gapT,s>=3);
     setBar(bars[2],gv.money,s>=4);setBar(bars[3],gv.feel,s>=4);show(gL,s>=4)};
 })();
 
@@ -514,6 +527,14 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   const g=document.getElementById('rules-g');const base=520,PW=2000,PX=15;
   axis(g,80,base,800);
   const A=Box(g,{x:140,base,PW,PX,color:C.feel,name:'A: fever'}),B=Box(g,{x:560,base,PW,PX,color:C.feel,name:'B: insomnia'});
+  
+  const VX=80;
+  const y20=base-20*PX, y25=base-25*PX;
+  const vAxis=el('line',{x1:VX,y1:y25,x2:VX,y2:base,stroke:C.dim,'stroke-width':2,opacity:0},g);
+  const lbl20=txt(g,VX-12,y20+8,'20',{'text-anchor':'end','font-size':22,'font-weight':600,fill:C.ochre,opacity:0});
+  const h25=el('line',{x1:VX,x2:800,y1:y25,y2:y25,stroke:C.ochre,'stroke-width':2,'stroke-dasharray':'8 6',opacity:0},g);
+  const lbl25=txt(g,VX-12,y25+8,'25',{'text-anchor':'end','font-size':22,'font-weight':600,fill:C.dim,opacity:0});
+
   const ring=el('rect',{fill:'none','stroke-width':5,opacity:0},g);
   const hA=el('line',{x1:100,x2:800,y1:base-20*PX,y2:base-20*PX,stroke:C.ochre,'stroke-width':3,'stroke-dasharray':'8 6',opacity:0},g);
   const X=900;
@@ -530,6 +551,10 @@ function gameVals(){return{feel:+document.getElementById('in-feel').value||0,mon
   H['sl-rules']=s=>{
     const fo=s>=1?.18:.85;
     A.set({w:.15,h:20,wText:'15%',aText:s>=1?'':'3.0',fillOp:fo});B.set({w:.10,h:25,wText:'10%',aText:s>=1?'':'2.5',fillOp:fo});
+    vAxis.style.opacity = s>=2 ? 1 : 0;
+    lbl20.style.opacity = s>=2 ? 1 : 0;
+    lbl25.style.opacity = s>=2 ? 0.65 : 0;
+    h25.setAttribute('opacity', s>=2 ? 0.22 : 0);
     r1.style.opacity=s>=1?.35:1;show(r2,s>=1);show(hA,s>=2);show(r3,s>=2);show(mm,s>=3);show(mmS,s>=3,300);show(mx,s>=4);
     if(s===0)ringOn(B,.10,25,'#8C877E');else if(s>=2)ringOn(A,.15,20,C.ochre);else show(ring,0)};
 })();
@@ -716,7 +741,7 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
   // model fit panel
   txt(fit,720,500,'Which fits the choices better?',{'font-size':26,fill:C.dim});
   txt(fit,720,548,'money:',{'font-size':28,'font-weight':700,fill:C.money});txt(fit,940,548,'CPT clearly better than minimax',{'font-size':28});
-  txt(fit,720,594,'side effects:',{'font-size':28,'font-weight':700,fill:C.feel});txt(fit,940,594,'CPT = minimax, a tie',{'font-size':28});
+  txt(fit,720,594,'side effects:',{'font-size':28,'font-weight':700,fill:C.feel});txt(fit,940,594,'CPT ≈ minimax, a tie',{'font-size':28});
   lines(txt(open,720,650,'',{'font-size':28,'font-weight':700,fill:C.ochre}),720,['Different rule or very flat curve? Data can’t tell.']);
   function fitDraw(s){show(fit,s>=3)}
 })();
