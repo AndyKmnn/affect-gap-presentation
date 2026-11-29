@@ -185,7 +185,7 @@ aside{display:none}
 <section class="slide" data-steps="4" id="sl-looks">
   <aside><b>In my head:</b> which pattern shows up?<br>
   Step 1: "With money, people open probability and outcome boxes equally often, about 5.5 times per problem."<br>
-  Step 2: "With side effects, both drop, and probabilities drop the most: 4.0. Now outcomes get more looks than probabilities."<br>
+  Step 2: "With money, probabilities and outcomes get the same looks: 5.5 and 5.6. With side effects, both drop, but now they differ: probabilities 4.0, outcomes 4.5. People look at how bad it is more than at how likely."<br>
   Step 3: "Overall, about a quarter fewer clicks: 8.5 instead of 11.1."<br>
   Step 4: "And the search is less alternative-wise, more row by row. Exactly the pattern minimax needs." (Backup: SM index 3.20 vs. 1.95, p = .05; higher = more alternative-wise.)</aside>
   <h2>With side effects, probabilities get fewer looks</h2>
@@ -194,15 +194,14 @@ aside{display:none}
 </section>
 
 <!-- 14 NEGLECT -->
-<section class="slide" data-steps="4" id="sl-neglect">
+<section class="slide" data-steps="3" id="sl-neglect">
   <aside><b>In my head:</b> what ties this together?<br>
-  Step 1: "Our two side effects once more, drawn by probability and how bad."<br>
-  Step 2: "If probability stops counting, the width stops mattering. Both boxes become equally wide. Only how bad is left, and A wins."<br>
-  Step 3: "And that's why it's called probability neglect. We saw it twice: in the switch to minimax and in the fewer looks at probabilities."<br>
-  Step 4: "Important: more often, not always. With side effects, 45% were best described by minimax, not everyone."</aside>
-  <h2>When feelings are strong, the width stops mattering</h2>
+  Step 1: "Our two side effects once more. If probability stops counting, the width stops mattering. Both boxes become equally wide. Only how bad is left, and A wins."<br>
+  Step 2: "And that's why it's called probability neglect. We saw it twice: in the switch to minimax or maximax, and in the fewer looks at probabilities."<br>
+  Step 3: "Important: more often, not always. With affect-rich outcomes, 45% were best described by minimax for side effects, 39% by maximax for hotel extras. Not everyone."</aside>
+  <h2>With strong feelings, probabilities stop counting</h2>
   <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="neglect-g"></g></svg>
-  <p class="foot">Term from Sunstein (2002), used by Pachur et al. (2014). Share: Study 1.</p>
+  <p class="foot">Term from Sunstein (2002), used by Pachur et al. (2014). Shares: Study 1 (side effects), Study 2 (hotel extras).</p>
 </section>
 
 <!-- 15 PARTS 3 -->
@@ -237,6 +236,7 @@ aside{display:none}
   Step 3: "Equal weights, whatever the probability. That is the same picture as our equal-width boxes: probability neglect, inside prospect theory."<br>
   Step 4: "Which explains the choices better? For money, prospect theory clearly beats minimax. For side effects, they fit about equally well."<br>
   Step 5: "So: a different rule, or just a very flat curve? The data can't tell. Either way, the probabilities lose their influence."<br>
+  Backup Q: "If the curve is flat, why isn't everyone minimax?" Because the curve is fitted to all choices pooled, not per person (13 choices are too few per person). The pooled curve is an average over a mix: 45% minimax, 30% EV, 25% guessing. The authors name this as a limit: differences between people may distort the pooled parameters.<br>
   Backup: flat curve also in Study 3 (there at a higher level, about 0.84, because the elevation δ differs); for the hotel extras the curvature did not differ. Model fit: BIC, Table 3.</aside>
   <h2>With side effects, the curve goes nearly flat</h2>
   <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="cpt2-g"></g></svg>
@@ -378,14 +378,19 @@ function icon(p,name,x,y,s,col){const g=el('g',{transform:`translate(${x} ${y}) 
   const ring=el('circle',{cx:X(2014),cy:AY,r:16,fill:'none',stroke:C.ochre,'stroke-width':4,opacity:0},g);
   // publication share
   const SH=[0.37,0.66,0.79,0.74,0.57,0.51,0.68,0.67,0.7,0.73,0.74,0.85,0.9,0.97,1.06,1.11,1.14,1.2,1.14,1.13,1.06,1.04,1.13,1.14,1.26,1.26,1.3,1.32,1.49,1.75,1.92,1.96,1.97,2.04,2.07,2.19,2.22,2.39,2.35,2.42,2.48,2.63,2.73,2.8,2.83,2.9,2.94,2.97,2.92,2.92,2.87,2.87,2.87,2.97,3.06];
-  const CB=650,CS=40;const ch=el('g',{opacity:0},g);
+  const CB=636,CS=36;const ch=el('g',{opacity:0},g);
   let d='M'+X(1970)+' '+CB;SH.forEach((v,i)=>d+=' L'+X(1970+i).toFixed(1)+' '+(CB-v*CS).toFixed(1));d+=' L'+X(2024)+' '+CB+' Z';
   el('path',{d,fill:C.ochre,'fill-opacity':.25,stroke:'none'},ch);
   let l='';SH.forEach((v,i)=>l+=(i?' L':'M')+X(1970+i).toFixed(1)+' '+(CB-v*CS).toFixed(1));el('path',{d:l,fill:'none',stroke:C.ochre,'stroke-width':3},ch);
-  el('line',{x1:X(1970),y1:CB,x2:X(2024),y2:CB,stroke:C.line,'stroke-width':2},ch);
-  txt(ch,40,CB-62,'papers on',{'font-size':20,fill:C.dim});txt(ch,40,CB-38,'decision making',{'font-size':20,fill:C.dim});txt(ch,40,CB-14,'mentioning emotion',{'font-size':20,fill:C.dim});
-  txt(ch,X(1990),CB-1.06*CS-14,'1%',{'text-anchor':'middle','font-size':26,'font-weight':700,fill:C.ochre});
-  txt(ch,X(2020),CB-2.87*CS-14,'3%',{'text-anchor':'middle','font-size':26,'font-weight':700,fill:C.ochre});
+  // axes
+  const YA=X(1970)-14;
+  el('line',{x1:YA,y1:CB,x2:X(2024)+10,y2:CB,stroke:C.dim,'stroke-width':2},ch);
+  el('line',{x1:YA,y1:CB,x2:YA,y2:CB-3*CS-8,stroke:C.dim,'stroke-width':2},ch);
+  [0,1,2,3].forEach(v=>{el('line',{x1:YA-6,y1:CB-v*CS,x2:YA,y2:CB-v*CS,stroke:C.dim,'stroke-width':2},ch);
+    txt(ch,YA-12,CB-v*CS+7,v+'%',{'text-anchor':'end','font-size':20,fill:C.dim})});
+  for(let y=1970;y<=2020;y+=10){el('line',{x1:X(y),y1:CB,x2:X(y),y2:CB+6,stroke:C.dim,'stroke-width':2},ch);
+    txt(ch,X(y),CB+28,y,{'text-anchor':'middle','font-size':20,fill:C.dim})}
+  txt(ch,YA,CB-3*CS-24,'% of papers on decision making that mention emotion',{'font-size':22,'font-weight':600,fill:C.ochre});
   R['sl-time']=()=>{[fT,...fe,ours,ring,ch].forEach(e=>e.style.opacity=0)};
   H['sl-time']=s=>{show(fT,s>=1);fe.forEach((e,i)=>show(e,s>=1,i*250));show(ch,s>=2);show(ours,s>=3);show(ring,s>=3)};
 })();
@@ -702,8 +707,8 @@ function icon(p,name,x,y,s,col){const g=el('g',{transform:`translate(${x} ${y}) 
   R['sl-looks']=()=>{B.forEach(b=>{setA(b.rf,{width:0});b.tf.textContent='';b.d.textContent=''});[lf,tot,pat].forEach(e=>e.style.opacity=0);most.textContent=''};
   H['sl-looks']=s=>{show(lf,s>=1);
     B.forEach(b=>{const w=s>=1?b.f*K:0;anim(b.rf,{width:w});b.tf.textContent=s>=1?b.f.toFixed(1):'';setA(b.tf,{x:X0+w+12});
-      b.d.textContent=s>=1?'−'+(b.m-b.f).toFixed(1):'';setA(b.d,{x:X0+w+70})});
-    lines(most,X0+620,s>=1?['Probabilities','drop the most']:[],38);
+      b.d.textContent=''});
+    lines(most,X0+620,s>=1?['Side effects:','probabilities 4.0','< outcomes 4.5']:[],38);
     show(tot,s>=2);show(pat,s>=3)};
 })();
 
@@ -715,14 +720,13 @@ function icon(p,name,x,y,s,col){const g=el('g',{transform:`translate(${x} ${y}) 
   const ring=el('rect',{fill:'none',stroke:C.ochre,'stroke-width':5,opacity:0},g);
   const note=txt(g,1080,180,'',{'font-size':28,'font-weight':600});
   const pn=term(g,100,600,'probability neglect',{'font-size':34});
-  const pnS=el('g',{opacity:0},g);txt(pnS,460,600,'seen in: switch to minimax, fewer looks at probabilities',{'font-size':24,fill:C.dim});
-  const q=el('g',{opacity:0},g);txt(q,100,652,'More often, not always: 45% followed minimax with side effects.',{'font-size':26});
-  R['sl-neglect']=()=>{show(ring,0);A.set({w:.15,h:20},0);B.set({w:.10,h:25},0);[pn,pnS,q].forEach(e=>e.style.opacity=0)};
+  const pnS=el('g',{opacity:0},g);txt(pnS,460,600,'seen in: switch to minimax / maximax, fewer looks at probabilities',{'font-size':24,fill:C.dim});
+  const q=el('g',{opacity:0},g);txt(q,100,652,'More often, not always: with affect-rich outcomes, 45% minimax (side effects), 39% maximax (hotel extras).',{'font-size':26});
+  R['sl-neglect']=()=>{show(ring,0);A.set({w:.15,h:20,wText:'15%'},0);B.set({w:.10,h:25,wText:'10%'},0);[pn,pnS,q].forEach(e=>e.style.opacity=0)};
   H['sl-neglect']=s=>{
-    if(s===0){A.set({w:.15,h:20,wText:'15%',aText:'3.0'});B.set({w:.10,h:25,wText:'10%',aText:'2.5'});show(ring,0);lines(note,1080,['EV: B'])}
-    else{A.set({w:.125,h:20,wText:'probability ignored'});B.set({w:.125,h:25,wText:'probability ignored'});
+    {A.set({w:.125,h:20,wText:'probability ignored'});B.set({w:.125,h:25,wText:'probability ignored'});
       setA(ring,{x:245,y:base-20*PX-15,width:.125*PW+30,height:20*PX+19});show(ring,1);lines(note,1080,['Same width.','Only how bad counts.','A wins.'])}
-    show(pn,s>=2);show(pnS,s>=2,300);show(q,s>=3)};
+    show(pn,s>=1);show(pnS,s>=1,300);show(q,s>=2)};
 })();
 
 // ---- CPT shared ----
