@@ -761,6 +761,12 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
   const lbl=txt(g,720,540,'',{'font-size':28,'font-weight':600});
   const L_=440;const inv=term(g,P.X0+24,P.Y0-L_+44,'inverse S-shape',{'font-size':28,fill:C.money});
 
+  // Grab the "(p*100)% probability counts as" text labels that sit right before each bar rect
+  const bxHeaders=P.bx.map(b=>{
+    const prev=b.r.previousElementSibling;
+    return (prev&&prev.tagName==='text')?prev:null;
+  }).filter(Boolean);
+
   const paramsG=el('g',{opacity:0},g);
   txt(paramsG,720,105,'Variables & parameters',{
     'font-size':24,fill:C.dim
@@ -796,15 +802,20 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
   });
 
   function setRightBarsVisible(on){
+    const op=on?'1':'0';
+    bxHeaders.forEach(h=>{h.style.transition=STATIC?'none':'opacity .35s';h.style.opacity=op});
     P.bx.forEach(b=>{
-      const prev=b.r.previousElementSibling;
-      if(prev&&prev.tagName==='text')prev.style.opacity=on?'1':'0';
-      b.r.style.opacity=on?'1':'0';
-      b.v.style.opacity=on?'1':'0';
+      b.r.style.transition=STATIC?'none':'opacity .35s';
+      b.v.style.transition=STATIC?'none':'opacity .35s';
+      b.r.style.opacity=op;
+      b.v.style.opacity=op;
     });
   }
 
+  let curveState='id'; // 'id' | 'money'
+
   R['sl-cpt1']=()=>{
+    curveState='id';
     P.set(CPT.id,C.ink);
     inv.style.opacity=0;
     paramsG.style.opacity=0;
@@ -834,17 +845,27 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
     });
 
     if(s<=2){
-      P.to(CPT.id,C.ink);
+      if(curveState!=='id'){
+        curveState='id';
+        P.to(CPT.id,C.ink);
+      }else{
+        P.set(CPT.id,C.ink);
+      }
       if(s===0)lines(lbl,720,['Face value:','weight = probability'],40);
       else lbl.textContent='';
       show(gammaValG,false);
     }
+
     if(s>=3){
-      P.to(CPT.money,C.money);
+      if(curveState!=='money'){
+        curveState='money';
+        P.to(CPT.money,C.money,900);
+      }
       lines(lbl,720,['Money: small probabilities count more,','large ones less'],40);
       gammaValTxt.textContent='γ = 0.344 (probability sensitivity)';
       show(gammaValG,true);
     }
+
     show(inv,s>=4);
   };
 })();
