@@ -758,11 +758,11 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
 // ---- CPT 1 ----
 (function(){
   const g=document.getElementById('cpt1-g');const P=CptPlot(g);
-  const lbl=txt(g,720,520,'',{'font-size':28,'font-weight':600});
+  const lbl=txt(g,720,540,'',{'font-size':28,'font-weight':600});
   const L_=440;const inv=term(g,P.X0+24,P.Y0-L_+44,'inverse S-shape',{'font-size':28,fill:C.money});
 
   const paramsG=el('g',{opacity:0},g);
-  txt(paramsG,720,110,'Variables & parameters',{
+  txt(paramsG,720,105,'Variables & parameters',{
     'font-size':24,fill:C.dim
   });
 
@@ -786,7 +786,7 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
     paramRows[item.key]={row,symEl,nameEl};
   });
 
-    const pGammaShape=txt(paramsG,910,213,'Main factor behind the S-shape / curvature',{
+  const pGammaShape=txt(paramsG,910,213,'Main factor behind the S-shape / curvature',{
     'font-size':23,fill:C.ochre,'font-weight':700,opacity:0
   });
 
@@ -848,6 +848,7 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
     show(inv,s>=4);
   };
 })();
+
 
 // ---- CPT 2 ----
 (function(){
