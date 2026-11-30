@@ -218,7 +218,7 @@ aside{display:none}
 </section>
 
 <!-- 16 CPT 1 -->
-<section class="slide" data-steps="3" id="sl-cpt1">
+<section class="slide" data-steps="5" id="sl-cpt1">
   <aside><b>In my head:</b> how does the classic model handle probabilities?<br>
   Step 1: "Prospect theory, which you know from the course, keeps probability times outcome. But it first turns each probability into a decision weight. If you took probabilities at face value, the weight would just equal the probability: 10% counts 0.10, 90% counts 0.90."<br>
   Step 2: "That's not what people do. Fitted to the money choices in Study 1, the curve bends: 10% counts like 0.46, 90% only like 0.79. Small probabilities count more, large ones less. But 90% still counts clearly more than 10%."<br>
@@ -749,9 +749,29 @@ function CptPlot(g){
   P.draw=(ga,de,col)=>{P.curve.setAttribute('d',P.path(ga,de));P.curve.setAttribute('stroke',col);
     P.dots.forEach(q=>{const cy=Y0-wfun(q.p,ga,de)*L,cx=X0+q.p*L;setA(q.d,{cx,cy});setA(q.v,{x1:cx,y1:Y0,x2:cx,y2:cy});setA(q.h,{x1:cx,y1:cy,x2:X0,y2:cy})});
     P.bx.forEach(b=>{const v=wfun(b.p,ga,de);setA(b.r,{width:Math.max(4,v*560),fill:col});setA(b.v,{x:734+Math.max(4,v*560)});b.v.textContent=v.toFixed(2)})};
+  function hexToRgb(h){const n=parseInt(h.replace('#',''),16);return[(n>>16)&255,(n>>8)&255,n&255]}
+  function mixHex(a,b,t){const[r1,g1,b1]=hexToRgb(a),[r2,g2,b2]=hexToRgb(b);return`rgb(${Math.round(lerp(r1,r2,t))},${Math.round(lerp(g1,g2,t))},${Math.round(lerp(b1,b2,t))})`}
   P.cur=[1,1];
-  P.to=(tgt,col,d=900)=>{const from=P.cur.slice();tween(d,k=>{const ga=lerp(from[0],tgt[0],k),de=Math.exp(lerp(Math.log(from[1]),Math.log(tgt[1]),k));P.cur=[ga,de];P.draw(ga,de,col)})};
-  P.set=(tgt,col)=>{P.cur=tgt.slice();P.draw(tgt[0],tgt[1],col)};
+  P._tid=0;
+  P.to=(tgt,col,d=900)=>{
+    const tid=++P._tid;
+    const from=P.cur.slice();
+    const fromCol=P.curve.getAttribute('stroke')||C.ink;
+    if(STATIC||!(d>0)){P.set(tgt,col);return}
+    const t0=performance.now();
+    (function f(now){
+      if(tid!==P._tid)return;
+      const k=Math.min(1,Math.max(0,(now-t0)/d));
+      const e=ease(k);
+      const ga=lerp(from[0],tgt[0],e);
+      const de=Math.exp(lerp(Math.log(from[1]),Math.log(tgt[1]),e));
+      P.cur=[ga,de];
+      P.draw(ga,de,fromCol.startsWith('#')?mixHex(fromCol,col,e):col);
+      if(k<1)requestAnimationFrame(f);
+      else P.set(tgt,col);
+    })(t0);
+  };
+  P.set=(tgt,col)=>{P._tid++;P.cur=tgt.slice();P.draw(tgt[0],tgt[1],col)};
   P.X0=X0;P.Y0=Y0;P.L=L;return P}
 const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
 
@@ -761,7 +781,6 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
   const lbl=txt(g,720,540,'',{'font-size':28,'font-weight':600});
   const L_=440;const inv=term(g,P.X0+24,P.Y0-L_+44,'inverse S-shape',{'font-size':28,fill:C.money});
 
-  // Grab the "(p*100)% probability counts as" text labels that sit right before each bar rect
   const bxHeaders=P.bx.map(b=>{
     const prev=b.r.previousElementSibling;
     return (prev&&prev.tagName==='text')?prev:null;
@@ -812,7 +831,7 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
     });
   }
 
-  let curveState='id'; // 'id' | 'money'
+  let curveState='id';
 
   R['sl-cpt1']=()=>{
     curveState='id';
@@ -844,19 +863,19 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
       }
     });
 
-    if(s<=2){
+    if(s===0){
+      curveState='id';
+      P.set(CPT.id,C.ink);
+      lines(lbl,720,['Face value:','weight = probability'],40);
+      show(gammaValG,false);
+    }else if(s<=2){
       if(curveState!=='id'){
         curveState='id';
-        P.to(CPT.id,C.ink);
-      }else{
         P.set(CPT.id,C.ink);
       }
-      if(s===0)lines(lbl,720,['Face value:','weight = probability'],40);
-      else lbl.textContent='';
+      lbl.textContent='';
       show(gammaValG,false);
-    }
-
-    if(s>=3){
+    }else{
       if(curveState!=='money'){
         curveState='money';
         P.to(CPT.money,C.money,900);
@@ -869,7 +888,6 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
     show(inv,s>=4);
   };
 })();
-
 
 // ---- CPT 2 ----
 (function(){
@@ -885,18 +903,32 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
 
   const fit=el('g',{opacity:0},g);
   const open=el('g',{opacity:0},g);
-  R['sl-cpt2']=()=>{P.set(CPT.money,C.money);P.ghost.style.opacity=0;[pn,fit,open,gammaTag].forEach(e=>e.style.opacity=0);P.bx.forEach(b=>b.r.parentNode&&0)};
+  let curveState='money';
+
+  R['sl-cpt2']=()=>{
+    curveState='money';
+    P.set(CPT.money,C.money);
+    P.ghost.style.opacity=0;
+    [pn,fit,open,gammaTag].forEach(e=>e.style.opacity=0);
+  };
+
   H['sl-cpt2']=s=>{
     if(s===0){
-      P.to(CPT.money,C.money,0);P.ghost.style.opacity=0;
+      curveState='money';
+      P.set(CPT.money,C.money);
+      P.ghost.style.opacity=0;
       lines(lbl,720,['Money: bent,','90% still counts more'],40);
       gammaTag.textContent='γ = 0.344 (money)';
       gammaTag.setAttribute('fill',C.money);
       show(gammaTag,true);
     }
     if(s>=1){
-      P.ghost.setAttribute('d',P.path(...CPT.money));P.ghost.style.opacity=.7;
-      if(s===1)P.to(CPT.feel,C.feel);else P.set(CPT.feel,C.feel);
+      P.ghost.setAttribute('d',P.path(...CPT.money));
+      P.ghost.style.opacity=.7;
+      if(curveState!=='feel'){
+        curveState='feel';
+        P.to(CPT.feel,C.feel,900);
+      }
       gammaTag.textContent='γ = 0.001 (side effects)';
       gammaTag.setAttribute('fill',C.feel);
       show(gammaTag,true);
@@ -904,13 +936,13 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
     if(s>=1)lines(lbl,720,s===1?['Side effects: nearly flat.','10% and 90% count the same.']:s===2?['Same weight, whatever the probability','= probability neglect, inside CPT']:[],40);
     show(pn,false);
     fitDraw(s);show(open,s>=4)};
-  // model fit panel
   txt(fit,720,500,'Which fits the choices better?',{'font-size':26,fill:C.dim});
   txt(fit,720,548,'money:',{'font-size':28,'font-weight':700,fill:C.money});txt(fit,940,548,'CPT clearly better than minimax',{'font-size':28});
   txt(fit,720,594,'side effects:',{'font-size':28,'font-weight':700,fill:C.feel});txt(fit,940,594,'CPT ≈ minimax, a tie',{'font-size':28});
   lines(txt(open,720,650,'',{'font-size':28,'font-weight':700,fill:C.ochre}),720,['Different rule or very flat curve? Data can’t tell.']);
   function fitDraw(s){show(fit,s>=3)}
 })();
+
 
 
 // ---- FINDINGS ----
