@@ -767,11 +767,11 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
   });
 
   const paramList=[
-    {sym:'γ  (gamma)',name:'probability sensitivity',key:'gamma',y:185},
-    {sym:'δ  (delta)',name:'elevation',key:'delta',y:255},
-    {sym:'α  (alpha)',name:'outcome sensitivity',key:'alpha',y:325},
-    {sym:'λ  (lambda)',name:'loss aversion',key:'lambda',y:395},
-    {sym:'φ  (phi)',name:'choice sensitivity / consistency',key:'phi',y:465}
+    {sym:'γ  (gamma)',name:'probability sensitivity',key:'gamma',y:175},
+    {sym:'δ  (delta)',name:'elevation',key:'delta',y:275},
+    {sym:'α  (alpha)',name:'outcome sensitivity',key:'alpha',y:340},
+    {sym:'λ  (lambda)',name:'loss aversion',key:'lambda',y:405},
+    {sym:'φ  (phi)',name:'choice sensitivity / consistency',key:'phi',y:470}
   ];
 
   const paramRows={};
@@ -786,8 +786,8 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
     paramRows[item.key]={row,symEl,nameEl};
   });
 
-  const pGammaShape=txt(paramsG,910,505,'Main factor behind the S-shape / curvature',{
-    'font-size':24,fill:C.ochre,'font-weight':700,opacity:0
+    const pGammaShape=txt(paramsG,910,213,'Main factor behind the S-shape / curvature',{
+    'font-size':23,fill:C.ochre,'font-weight':700,opacity:0
   });
 
   const gammaValG=el('g',{opacity:0},g);
