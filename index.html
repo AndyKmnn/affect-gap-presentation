@@ -78,7 +78,7 @@ aside{display:none}
   <ol class="parts">
     <li class="on"><span>1</span>Is there an affect gap?</li>
     <li><span>2</span>Why?</li>
-    <li><span>3</span>What about wighted probabilities?</li>
+    <li><span>3</span>What about weighted probabilities?</li>
   </ol>
 </section>
 
@@ -137,7 +137,7 @@ aside{display:none}
   <ol class="parts">
     <li><span>1</span>Is there an affect gap? <span style="width:auto;color:var(--ochre)">&nbsp;Yes</span></li>
     <li class="on"><span>2</span>Why?</li>
-    <li><span>3</span>What about wighted probabilities?</li>
+    <li><span>3</span>What about weighted probabilities?</li>
   </ol>
   <p class="recap">Same price, stronger feeling, different choice.</p>
 </section>
@@ -212,7 +212,7 @@ aside{display:none}
   <ol class="parts">
     <li><span>1</span>Is there an affect gap? <span style="width:auto;color:var(--ochre)">&nbsp;Yes</span></li>
     <li><span>2</span>Why? <span style="width:auto;color:var(--ochre)">&nbsp;Probability neglect</span></li>
-    <li class="on"><span>3</span>What about wighted probabilities?</li>
+    <li class="on"><span>3</span>What about weighted probabilities?</li>
   </ol>
   <p class="recap">Strong feeling: minimax instead of EV, fewer looks at probabilities.</p>
 </section>
@@ -761,32 +761,35 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
   const lbl=txt(g,720,520,'',{'font-size':28,'font-weight':600});
   const L_=440;const inv=term(g,P.X0+24,P.Y0-L_+44,'inverse S-shape',{'font-size':28,fill:C.money});
 
-  // Right-side parameter overview (s === 1) & probability sensitivity highlight (s === 2)
   const paramsG=el('g',{opacity:0},g);
-  txt(paramsG,720,120,'Weighting parameters',{
+  txt(paramsG,720,110,'Variables & parameters',{
     'font-size':24,fill:C.dim
   });
 
-  const pGammaRow=el('g',{},paramsG);
-  const pGammaSym=txt(pGammaRow,720,200,'γ  (gamma)',{
-    'font-size':34,'font-weight':700,fill:C.ink
-  });
-  const pGammaName=txt(pGammaRow,920,200,'probability sensitivity',{
-    'font-size':30,'font-weight':600,fill:C.ink
-  });
-  const pGammaShape=txt(pGammaRow,920,242,'main driver of S-shape / curvature',{
-    'font-size':24,fill:C.ochre,'font-weight':600,opacity:0
+  const paramList=[
+    {sym:'γ  (gamma)',name:'probability sensitivity',key:'gamma',y:185},
+    {sym:'δ  (delta)',name:'elevation',key:'delta',y:255},
+    {sym:'α  (alpha)',name:'outcome sensitivity',key:'alpha',y:325},
+    {sym:'λ  (lambda)',name:'loss aversion',key:'lambda',y:395},
+    {sym:'φ  (phi)',name:'choice sensitivity / consistency',key:'phi',y:465}
+  ];
+
+  const paramRows={};
+  paramList.forEach(item=>{
+    const row=el('g',{},paramsG);
+    const symEl=txt(row,720,item.y,item.sym,{
+      'font-size':30,'font-weight':700,fill:C.ink
+    });
+    const nameEl=txt(row,910,item.y,item.name,{
+      'font-size':28,'font-weight':600,fill:C.ink
+    });
+    paramRows[item.key]={row,symEl,nameEl};
   });
 
-  const pDeltaRow=el('g',{},paramsG);
-  txt(pDeltaRow,720,310,'δ  (delta)',{
-    'font-size':34,'font-weight':700,fill:C.ink
-  });
-  txt(pDeltaRow,920,310,'elevation',{
-    'font-size':30,'font-weight':600,fill:C.ink
+  const pGammaShape=txt(paramsG,910,505,'Main factor behind the S-shape / curvature',{
+    'font-size':24,fill:C.ochre,'font-weight':700,opacity:0
   });
 
-  // Right-side parameter readout during fitted curve steps (s >= 3)
   const gammaValG=el('g',{opacity:0},g);
   const gammaValTxt=txt(gammaValG,1290,110,'',{
     'text-anchor':'end','font-size':26,'font-weight':700,fill:C.money
@@ -817,15 +820,18 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
     show(paramsG,showParamsOnly);
     show(pGammaShape,s===2);
 
-    if(s===2){
-      pGammaSym.setAttribute('fill',C.ochre);
-      pGammaName.setAttribute('fill',C.ochre);
-      pDeltaRow.style.opacity=.35;
-    }else{
-      pGammaSym.setAttribute('fill',C.ink);
-      pGammaName.setAttribute('fill',C.ink);
-      pDeltaRow.style.opacity=1;
-    }
+    Object.entries(paramRows).forEach(([key,obj])=>{
+      if(s===2){
+        const isGamma=key==='gamma';
+        obj.symEl.setAttribute('fill',isGamma?C.ochre:C.ink);
+        obj.nameEl.setAttribute('fill',isGamma?C.ochre:C.ink);
+        obj.row.style.opacity=isGamma?'1':'.35';
+      }else{
+        obj.symEl.setAttribute('fill',C.ink);
+        obj.nameEl.setAttribute('fill',C.ink);
+        obj.row.style.opacity='1';
+      }
+    });
 
     if(s<=2){
       P.to(CPT.id,C.ink);
