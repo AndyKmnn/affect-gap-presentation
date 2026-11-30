@@ -940,7 +940,6 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
   txt(fit,720,500,'Which fits the choices better?',{'font-size':26,fill:C.dim});
   txt(fit,720,548,'money:',{'font-size':28,'font-weight':700,fill:C.money});txt(fit,940,548,'CPT clearly better than minimax',{'font-size':28});
   txt(fit,720,594,'side effects:',{'font-size':28,'font-weight':700,fill:C.feel});txt(fit,940,594,'CPT ≈ minimax, a tie',{'font-size':28});
-  lines(txt(open,720,650,'',{'font-size':28,'font-weight':700,fill:C.ochre}),720,['Different rule or very flat curve? Data can’t tell.']);
   function fitDraw(s){show(fit,s>=3)}
 })();
 
@@ -949,7 +948,7 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
 // ---- FINDINGS ----
 (function(){
   const g=document.getElementById('find-g');
-  const items=[['Affect gap','Same worth, strong feeling:','higher EV chosen less'],['Probability neglect','Minimax instead of EV,','fewer looks at probabilities'],['Open question','A different rule, or just','a very flat CPT curve?']];
+  const items=[['Affect gap','Same worth, strong feeling:','higher EV chosen less'],['Probability neglect','Minimax instead of EV,','fewer looks at probabilities'],['CPT weighting','Near-zero probability sensitivity,','nearly flat weighting curve']];
   const thumbs=[];
   items.forEach((it,i)=>{const x=20+i*460;const tg=el('g',{opacity:i===0?1:0},g);thumbs.push(tg);const base=370;
     if(i===0){el('rect',{x:x+40,y:base-61*3,width:110,height:61*3,fill:C.money},tg);el('rect',{x:x+180,y:base-49.4*3,width:110,height:49.4*3,fill:C.feel},tg);
