@@ -131,7 +131,7 @@ aside{display:none}
   <ol class="parts">
     <li class="on"><span>1</span>Is there an affect gap?</li>
     <li><span>2</span>Why?</li>
-    <li><span>3</span>Or just a bent probability curve?</li>
+    <li><span>3</span>What about weighted probabilities?</li>
   </ol>
 </section>
 
@@ -190,7 +190,7 @@ aside{display:none}
   <ol class="parts">
     <li><span>1</span>Is there an affect gap? <span style="width:auto;color:var(--ochre)">&nbsp;Yes</span></li>
     <li class="on"><span>2</span>Why?</li>
-    <li><span>3</span>Or just a bent probability curve?</li>
+    <li><span>3</span>What about weighted probabilities?</li>
   </ol>
   <p class="recap">Same price, stronger feeling, different choice.</p>
 </section>
@@ -265,18 +265,18 @@ aside{display:none}
   <ol class="parts">
     <li><span>1</span>Is there an affect gap? <span style="width:auto;color:var(--ochre)">&nbsp;Yes</span></li>
     <li><span>2</span>Why? <span style="width:auto;color:var(--ochre)">&nbsp;Probability neglect</span></li>
-    <li class="on"><span>3</span>Or just a bent probability curve?</li>
+    <li class="on"><span>3</span>What about weighted probabilities?</li>
   </ol>
   <p class="recap">Strong feeling: minimax instead of EV, fewer looks at probabilities.</p>
 </section>
 
 <!-- 16 CPT 1 -->
-<section class="slide" data-steps="3" id="sl-cpt1">
+<section class="slide" data-steps="5" id="sl-cpt1">
   <aside><b>In my head:</b> how does the classic model handle probabilities?<br>
   Step 1: "Prospect theory, which you know from the course, keeps probability times outcome. But it first turns each probability into a decision weight. If you took probabilities at face value, the weight would just equal the probability: 10% counts 0.10, 90% counts 0.90."<br>
   Step 2: "That's not what people do. Fitted to the money choices in Study 1, the curve bends: 10% counts like 0.46, 90% only like 0.79. Small probabilities count more, large ones less. But 90% still counts clearly more than 10%."<br>
   Step 3: "Flat in the middle, steep at the ends. And that's why it's called the inverse S-shape."</aside>
-  <h2>Prospect theory bends probabilities</h2>
+  <h2>Cumulative prospect theory bends probabilities</h2>
   <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="cpt1-g"></g></svg>
   <p class="foot">Cumulative prospect theory (CPT), weighting function fitted to all money choices, Study 1, Pachur et al. (2014), Table 2.</p>
 </section>
@@ -802,23 +802,146 @@ function CptPlot(g){
   P.draw=(ga,de,col)=>{P.curve.setAttribute('d',P.path(ga,de));P.curve.setAttribute('stroke',col);
     P.dots.forEach(q=>{const cy=Y0-wfun(q.p,ga,de)*L,cx=X0+q.p*L;setA(q.d,{cx,cy});setA(q.v,{x1:cx,y1:Y0,x2:cx,y2:cy});setA(q.h,{x1:cx,y1:cy,x2:X0,y2:cy})});
     P.bx.forEach(b=>{const v=wfun(b.p,ga,de);setA(b.r,{width:Math.max(4,v*560),fill:col});setA(b.v,{x:734+Math.max(4,v*560)});b.v.textContent=v.toFixed(2)})};
+  function hexToRgb(h){const n=parseInt(h.replace('#',''),16);return[(n>>16)&255,(n>>8)&255,n&255]}
+  function mixHex(a,b,t){const[r1,g1,b1]=hexToRgb(a),[r2,g2,b2]=hexToRgb(b);return`rgb(${Math.round(lerp(r1,r2,t))},${Math.round(lerp(g1,g2,t))},${Math.round(lerp(b1,b2,t))})`}
   P.cur=[1,1];
-  P.to=(tgt,col,d=900)=>{const from=P.cur.slice();tween(d,k=>{const ga=lerp(from[0],tgt[0],k),de=Math.exp(lerp(Math.log(from[1]),Math.log(tgt[1]),k));P.cur=[ga,de];P.draw(ga,de,col)})};
-  P.set=(tgt,col)=>{P.cur=tgt.slice();P.draw(tgt[0],tgt[1],col)};
+  P._tid=0;
+  P.to=(tgt,col,d=900)=>{
+    const tid=++P._tid;
+    const from=P.cur.slice();
+    const fromCol=P.curve.getAttribute('stroke')||C.ink;
+    if(STATIC||!(d>0)){P.set(tgt,col);return}
+    const t0=performance.now();
+    (function f(now){
+      if(tid!==P._tid)return;
+      const k=Math.min(1,Math.max(0,(now-t0)/d));
+      const e=ease(k);
+      const ga=lerp(from[0],tgt[0],e);
+      const de=Math.exp(lerp(Math.log(from[1]),Math.log(tgt[1]),e));
+      P.cur=[ga,de];
+      P.draw(ga,de,fromCol.startsWith('#')?mixHex(fromCol,col,e):col);
+      if(k<1)requestAnimationFrame(f);
+      else P.set(tgt,col);
+    })(t0);
+  };
+  P.set=(tgt,col)=>{P._tid++;P.cur=tgt.slice();P.draw(tgt[0],tgt[1],col)};
   P.X0=X0;P.Y0=Y0;P.L=L;return P}
 const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
 
 // ---- CPT 1 ----
 (function(){
   const g=document.getElementById('cpt1-g');const P=CptPlot(g);
-  const lbl=txt(g,720,520,'',{'font-size':28,'font-weight':600});
+  const lbl=txt(g,720,540,'',{'font-size':28,'font-weight':600});
   const L_=440;const inv=term(g,P.X0+24,P.Y0-L_+44,'inverse S-shape',{'font-size':28,fill:C.money});
-  R['sl-cpt1']=()=>{P.set(CPT.id,C.ink);inv.style.opacity=0};
+
+  const bxHeaders=P.bx.map(b=>{
+    const prev=b.r.previousElementSibling;
+    return (prev&&prev.tagName==='text')?prev:null;
+  }).filter(Boolean);
+
+  const paramsG=el('g',{opacity:0},g);
+  txt(paramsG,720,105,'Variables & parameters',{
+    'font-size':24,fill:C.dim
+  });
+
+  const paramList=[
+    {sym:'γ  (gamma)',name:'probability sensitivity',key:'gamma',y:175},
+    {sym:'δ  (delta)',name:'elevation',key:'delta',y:275},
+    {sym:'α  (alpha)',name:'outcome sensitivity',key:'alpha',y:340},
+    {sym:'λ  (lambda)',name:'loss aversion',key:'lambda',y:405},
+    {sym:'φ  (phi)',name:'choice sensitivity / consistency',key:'phi',y:470}
+  ];
+
+  const paramRows={};
+  paramList.forEach(item=>{
+    const row=el('g',{},paramsG);
+    const symEl=txt(row,720,item.y,item.sym,{
+      'font-size':30,'font-weight':700,fill:C.ink
+    });
+    const nameEl=txt(row,910,item.y,item.name,{
+      'font-size':28,'font-weight':600,fill:C.ink
+    });
+    paramRows[item.key]={row,symEl,nameEl};
+  });
+
+  const pGammaShape=txt(paramsG,910,213,'Main factor behind the S-shape / curvature',{
+    'font-size':23,fill:C.ochre,'font-weight':700,opacity:0
+  });
+
+  const gammaValG=el('g',{opacity:0},g);
+  const gammaValTxt=txt(gammaValG,1290,110,'',{
+    'text-anchor':'end','font-size':26,'font-weight':700,fill:C.money
+  });
+
+  function setRightBarsVisible(on){
+    const op=on?'1':'0';
+    bxHeaders.forEach(h=>{h.style.transition=STATIC?'none':'opacity .35s';h.style.opacity=op});
+    P.bx.forEach(b=>{
+      b.r.style.transition=STATIC?'none':'opacity .35s';
+      b.v.style.transition=STATIC?'none':'opacity .35s';
+      b.r.style.opacity=op;
+      b.v.style.opacity=op;
+    });
+  }
+
+  let curveState='id';
+
+  R['sl-cpt1']=()=>{
+    curveState='id';
+    P.set(CPT.id,C.ink);
+    inv.style.opacity=0;
+    paramsG.style.opacity=0;
+    pGammaShape.style.opacity=0;
+    gammaValG.style.opacity=0;
+    setRightBarsVisible(true);
+  };
+
   H['sl-cpt1']=s=>{
-    if(s===0){P.to(CPT.id,C.ink);lines(lbl,720,['Face value:','weight = probability'],40)}
-    if(s>=1){P.to(CPT.money,C.money);lines(lbl,720,['Money: small probabilities count more,','large ones less'],40)}
-    show(inv,s>=2)};
+    const showParamsOnly=(s===1||s===2);
+    setRightBarsVisible(!showParamsOnly);
+    show(lbl,!showParamsOnly&&(s===0||s>=3));
+    show(paramsG,showParamsOnly);
+    show(pGammaShape,s===2);
+
+    Object.entries(paramRows).forEach(([key,obj])=>{
+      if(s===2){
+        const isGamma=key==='gamma';
+        obj.symEl.setAttribute('fill',isGamma?C.ochre:C.ink);
+        obj.nameEl.setAttribute('fill',isGamma?C.ochre:C.ink);
+        obj.row.style.opacity=isGamma?'1':'.35';
+      }else{
+        obj.symEl.setAttribute('fill',C.ink);
+        obj.nameEl.setAttribute('fill',C.ink);
+        obj.row.style.opacity='1';
+      }
+    });
+
+    if(s===0){
+      curveState='id';
+      P.set(CPT.id,C.ink);
+      lines(lbl,720,['Face value:','weight = probability'],40);
+      show(gammaValG,false);
+    }else if(s<=2){
+      if(curveState!=='id'){
+        curveState='id';
+        P.set(CPT.id,C.ink);
+      }
+      lbl.textContent='';
+      show(gammaValG,false);
+    }else{
+      if(curveState!=='money'){
+        curveState='money';
+        P.to(CPT.money,C.money,900);
+      }
+      lines(lbl,720,['Money: small probabilities count more,','large ones less'],40);
+      gammaValTxt.textContent='γ = 0.344 (money)';
+      show(gammaValG,true);
+    }
+
+    show(inv,s>=4);
+  };
 })();
+
 
 // ---- CPT 2 ----
 (function(){
@@ -827,27 +950,58 @@ const CPT={id:[1,1],money:[.344,1.788],feel:[.001,.095]};
   const pn=el('g',{opacity:0},g);
   el('rect',{x:1210,y:300,width:50,height:110,fill:C.feel,'fill-opacity':.85},pn);el('rect',{x:1280,y:270,width:50,height:140,fill:C.feel,'fill-opacity':.85},pn);
   txt(pn,1270,440,'= probability neglect',{'text-anchor':'middle','font-size':22,fill:C.dim});
+
+  const gammaTag=txt(g,1290,110,'',{
+    'text-anchor':'end','font-size':26,'font-weight':700,fill:C.money,opacity:0
+  });
+
   const fit=el('g',{opacity:0},g);
   const open=el('g',{opacity:0},g);
-  R['sl-cpt2']=()=>{P.set(CPT.money,C.money);P.ghost.style.opacity=0;[pn,fit,open].forEach(e=>e.style.opacity=0);P.bx.forEach(b=>b.r.parentNode&&0)};
+  let curveState='money';
+
+  R['sl-cpt2']=()=>{
+    curveState='money';
+    P.set(CPT.money,C.money);
+    P.ghost.style.opacity=0;
+    [pn,fit,open,gammaTag].forEach(e=>e.style.opacity=0);
+  };
+
   H['sl-cpt2']=s=>{
-    if(s===0){P.to(CPT.money,C.money,0);P.ghost.style.opacity=0;lines(lbl,720,['Money: bent,','90% still counts more'],40)}
-    if(s>=1){P.ghost.setAttribute('d',P.path(...CPT.money));P.ghost.style.opacity=.7;if(s===1)P.to(CPT.feel,C.feel);else P.set(CPT.feel,C.feel)}
+    if(s===0){
+      curveState='money';
+      P.set(CPT.money,C.money);
+      P.ghost.style.opacity=0;
+      lines(lbl,720,['Money: bent,','90% still counts more'],40);
+      gammaTag.textContent='γ = 0.344 (money)';
+      gammaTag.setAttribute('fill',C.money);
+      show(gammaTag,true);
+    }
+    if(s>=1){
+      P.ghost.setAttribute('d',P.path(...CPT.money));
+      P.ghost.style.opacity=.7;
+      if(curveState!=='feel'){
+        curveState='feel';
+        P.to(CPT.feel,C.feel,900);
+      }
+      gammaTag.textContent='γ = 0.001 (side effects)';
+      gammaTag.setAttribute('fill',C.feel);
+      show(gammaTag,true);
+    }
     if(s>=1)lines(lbl,720,s===1?['Side effects: nearly flat.','10% and 90% count the same.']:s===2?['Same weight, whatever the probability','= probability neglect, inside CPT']:[],40);
     show(pn,false);
     fitDraw(s);show(open,s>=4)};
-  // model fit panel
   txt(fit,720,500,'Which fits the choices better?',{'font-size':26,fill:C.dim});
   txt(fit,720,548,'money:',{'font-size':28,'font-weight':700,fill:C.money});txt(fit,940,548,'CPT clearly better than minimax',{'font-size':28});
   txt(fit,720,594,'side effects:',{'font-size':28,'font-weight':700,fill:C.feel});txt(fit,940,594,'CPT ≈ minimax, a tie',{'font-size':28});
-  lines(txt(open,720,650,'',{'font-size':28,'font-weight':700,fill:C.ochre}),720,['Different rule or very flat curve? Data can’t tell.']);
   function fitDraw(s){show(fit,s>=3)}
 })();
+
+
 
 // ---- FINDINGS ----
 (function(){
   const g=document.getElementById('find-g');
-  const items=[['Affect gap','Same worth, strong feeling:','higher EV chosen less'],['Probability neglect','Minimax instead of EV,','fewer looks at probabilities'],['Open question','A different rule, or just','a very flat CPT curve?']];
+  const items=[['Affect gap','Same worth, strong feeling:','higher EV chosen less'],['Probability neglect','Minimax instead of EV,','fewer looks at probabilities'],['CPT weighting','Near-zero probability sensitivity,','nearly flat weighting curve']];
   const thumbs=[];
   items.forEach((it,i)=>{const x=20+i*460;const tg=el('g',{opacity:i===0?1:0},g);thumbs.push(tg);const base=370;
     if(i===0){el('rect',{x:x+40,y:base-61*3,width:110,height:61*3,fill:C.money},tg);el('rect',{x:x+180,y:base-49.4*3,width:110,height:49.4*3,fill:C.feel},tg);
