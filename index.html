@@ -268,49 +268,46 @@ aside{display:none}
 </section>
 
 <!-- 13b SM INDEX -->
-<section class="slide" data-steps="3" id="sl-sm">
+<section class="slide" data-steps="4" id="sl-sm">
   <aside><b>In my head:</b> how do we know the direction of search?<br>
-  Step 1: "Not from the number of clicks, but from their order. After each box: is the next one in the same drug, or the same row? Same drug is what you need for EV, probability times outcome. Same row is what minimax needs: compare the worst outcomes. The SM index turns this into one number per person. It compares the person's steps with random clicking and corrects for how often they clicked. Zero means like random. Above zero: more within a drug. Below zero: more within a row. There is no fixed maximum."<br>
-  Step 2: "With money: 3.20. With side effects: 1.95. Both above zero, so people still search mostly within a drug. But with side effects clearly less."<br>
-  Step 3: "So: a shift toward row-by-row search, like minimax, not a full switch. And the difference is just significant, p = .05, with a large spread between people."<br>
+  Step 1: "The SM index estimates whether someone searches row by row or drug by drug. It looks at the order of clicks: after each box, is the next one in the same row, outcome to outcome, like minimax? Or in the same drug, probability to outcome, as you need for EV? One number per person, compared with random clicking. Zero means like random. Left of zero: dimension-wise. Right: alternative-wise. No fixed end."<br>
+  Step 2: "With money: 3.20. Clearly alternative-wise."<br>
+  Step 3: "With side effects: 1.95. Still on the right side."<br>
+  Step 4: "The difference: 1.25 points less, just significant, p = .05. So it is only less alternative-wise. Nobody crosses over to the minimax side on average. And look at the spread: SD 6 to 8, much bigger than the difference."<br>
   Backup: formula in Böckenholt &amp; Hynan (1994); the paper reports only the direction (higher = more alternative-wise) and refers to its online supplement.</aside>
-  <h2>With side effects, search runs less within each drug</h2>
-  <div style="position:absolute;left:100px;top:190px;width:600px">
-    <p style="font-size:24px;color:var(--dim);font-weight:600">SM INDEX</p>
-    <p class="t" style="margin-top:8px">Measures the <b>order</b> of clicks, not the number</p>
-    <div class="t" style="margin-top:30px;font-size:28px;line-height:1.45">
-      <p><b class="money">Within one drug</b><br><span class="dim">probability → outcome: needed for EV</span></p>
-      <p style="margin-top:18px"><b class="feel">Within one row</b><br><span class="dim">outcome → outcome: what minimax needs</span></p>
-    </div>
-    <p class="t" style="margin-top:30px;font-size:28px">One number per person, compared with random clicking</p>
-    <div class="t" style="margin-top:22px;font-size:28px;line-height:1.5">
-      <p><b>0</b> <span class="dim">like random</span></p>
-      <p><b>above 0</b> <span class="dim">more within a drug</span></p>
-      <p><b>below 0</b> <span class="dim">more within a row</span></p>
-    </div>
-  </div>
-  <svg width="680" height="640" viewBox="0 0 680 640" style="position:absolute;left:760px;top:170px">
-    <text x="20" y="20" font-size="24" fill="var(--dim)">SM index, mean per person</text>
-    <g id="sm-bars" style="opacity:0">
-      <line x1="60" y1="460" x2="560" y2="460" stroke="var(--dim)" stroke-width="2"/>
-      <text x="48" y="468" text-anchor="end" font-size="22" fill="var(--dim)">0</text>
-      <text x="48" y="268" text-anchor="end" font-size="22" fill="var(--dim)">2</text>
-      <line x1="56" y1="260" x2="560" y2="260" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 6"/>
-      <rect x="120" y="140.0" width="150" height="320.0" fill="var(--money)"/><text x="195" y="124.0" text-anchor="middle" font-size="34" font-weight="700" fill="var(--money)">3.20</text>
-      <rect x="330" y="265.0" width="150" height="195.0" fill="var(--feel)"/><text x="405" y="249.0" text-anchor="middle" font-size="34" font-weight="700" fill="var(--feel)">1.95</text>
-      <text x="195" y="502" text-anchor="middle" font-size="28" font-weight="600" fill="var(--money)">money</text>
-      <text x="405" y="502" text-anchor="middle" font-size="28" font-weight="600" fill="var(--feel)">side effects</text>
-      <text x="195" y="542" text-anchor="middle" font-size="24" fill="var(--dim)">SD 5.97</text>
-      <text x="405" y="542" text-anchor="middle" font-size="24" fill="var(--dim)">SD 7.65</text>
-      <text x="20" y="582" font-size="20" fill="var(--dim)">SD = spread between people</text>
+  <h2>SM index: does search run by row or by drug?</h2>
+  <svg width="1400" height="560" viewBox="0 0 1400 560" style="position:absolute;left:100px;top:180px">
+    <text x="100" y="40" font-size="30" font-weight="700" fill="var(--feel)">← dimension-wise</text>
+    <text x="100" y="76" font-size="22" fill="var(--dim)">within one row: outcome → outcome, like minimax</text>
+    <text x="1300" y="40" text-anchor="end" font-size="30" font-weight="700" fill="var(--money)">alternative-wise →</text>
+    <text x="1300" y="76" text-anchor="end" font-size="22" fill="var(--dim)">within one drug: probability → outcome, like EV</text>
+    <text x="700" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">0 = like random</text>
+    <rect x="100" y="104" width="1200" height="14" fill="var(--ink)"/>
+    <path d="M100 96 L78 111 L100 126 Z M1300 96 L1322 111 L1300 126 Z" fill="var(--ink)"/>
+    <line x1="100" y1="118" x2="100" y2="130" stroke="var(--ink)" stroke-width="2"/><text x="100" y="156" text-anchor="middle" font-size="22" fill="var(--dim)">-4</text><line x1="250" y1="118" x2="250" y2="130" stroke="var(--ink)" stroke-width="2"/><text x="250" y="156" text-anchor="middle" font-size="22" fill="var(--dim)">-3</text><line x1="400" y1="118" x2="400" y2="130" stroke="var(--ink)" stroke-width="2"/><text x="400" y="156" text-anchor="middle" font-size="22" fill="var(--dim)">-2</text><line x1="550" y1="118" x2="550" y2="130" stroke="var(--ink)" stroke-width="2"/><text x="550" y="156" text-anchor="middle" font-size="22" fill="var(--dim)">-1</text><line x1="700" y1="118" x2="700" y2="130" stroke="var(--ink)" stroke-width="2"/><text x="700" y="156" text-anchor="middle" font-size="22" fill="var(--ink)" font-weight="700">0</text><line x1="850" y1="118" x2="850" y2="130" stroke="var(--ink)" stroke-width="2"/><text x="850" y="156" text-anchor="middle" font-size="22" fill="var(--dim)">+1</text><line x1="1000" y1="118" x2="1000" y2="130" stroke="var(--ink)" stroke-width="2"/><text x="1000" y="156" text-anchor="middle" font-size="22" fill="var(--dim)">+2</text><line x1="1150" y1="118" x2="1150" y2="130" stroke="var(--ink)" stroke-width="2"/><text x="1150" y="156" text-anchor="middle" font-size="22" fill="var(--dim)">+3</text><line x1="1300" y1="118" x2="1300" y2="130" stroke="var(--ink)" stroke-width="2"/><text x="1300" y="156" text-anchor="middle" font-size="22" fill="var(--dim)">+4</text>
+    <line x1="700" y1="190" x2="700" y2="420" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 6"/>
+    <g id="sm-m" style="opacity:0">
+      <rect x="700" y="210" width="480.0" height="60" fill="var(--money)"/>
+      <text x="680" y="250" text-anchor="end" font-size="30" font-weight="700" fill="var(--money)">money</text>
+      <text x="1196.0" y="250" font-size="32" font-weight="700" fill="var(--money)">3.20</text>
+      <text x="1276.0" y="250" font-size="22" fill="var(--dim)">SD 5.97</text>
+    </g>
+    <g id="sm-f" style="opacity:0">
+      <rect x="700" y="310" width="292.5" height="60" fill="var(--feel)"/>
+      <text x="680" y="350" text-anchor="end" font-size="30" font-weight="700" fill="var(--feel)">side effects</text>
+      <text x="1008.5" y="350" font-size="32" font-weight="700" fill="var(--feel)">1.95</text>
+      <text x="1088.5" y="350" font-size="22" fill="var(--dim)">SD 7.65</text>
     </g>
     <g id="sm-gap" style="opacity:0">
-      <path d="M195 94 V76 H405 V209" fill="none" stroke="var(--ochre)" stroke-width="3"/>
-      <text x="300" y="64" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ochre)">−1.25, p = .05</text>
+      <line x1="1180.0" y1="270" x2="1180.0" y2="440" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5 5"/>
+      <line x1="992.5" y1="370" x2="992.5" y2="440" stroke="var(--ochre)" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M992.5 440 H1180.0" stroke="var(--ochre)" stroke-width="4"/>
+      <path d="M1006.5 432 L992.5 440 L1006.5 448" fill="none" stroke="var(--ochre)" stroke-width="4"/>
+      <text x="1086.25" y="482" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ochre)">−1.25, p = .05</text>
     </g>
   </svg>
-  <p id="sm-take" style="position:absolute;left:100px;right:100px;top:770px;font-size:30px;font-weight:700;opacity:0">Still above 0, but lower: a shift toward minimax-style search, not a switch.</p>
-  <p class="foot">SM index: Böckenholt &amp; Hynan (1994). Study 3 (96 people), Pachur et al. (2014). Higher = more alternative-wise; no fixed range.</p>
+  <p id="sm-take" style="position:absolute;left:100px;right:100px;top:740px;font-size:32px;font-weight:700;opacity:0">Only <span class="feel">less</span> alternative-wise: still right of 0, no switch to row-by-row search.</p>
+  <p class="foot">SM index: Böckenholt &amp; Hynan (1994). Mean per person, Study 3 (96 people), Pachur et al. (2014). SD = spread between people; scale has no fixed end.</p>
 </section>
 
 <!-- 14 NEGLECT -->
@@ -1121,8 +1118,8 @@ fixTerms();if(document.fonts)document.fonts.ready.then(fixTerms);
 })();
 
 // ---- SM INDEX ----
-(function(){const b=document.getElementById('sm-bars'),g=document.getElementById('sm-gap'),t=document.getElementById('sm-take');
-  H['sl-sm']=s=>{show(b,s>=1);show(g,s>=2);show(t,s>=2)};
+(function(){const m=document.getElementById('sm-m'),f=document.getElementById('sm-f'),g=document.getElementById('sm-gap'),t=document.getElementById('sm-take');
+  H['sl-sm']=s=>{show(m,s>=1);show(f,s>=2);show(g,s>=3);show(t,s>=3)};
 })();
 
 {const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/);if(m){const c=Math.min(slides.length-1,Math.max(0,+m[1]-1));go(c,Math.min(+(m[2]||0),+slides[c].dataset.steps-1))}else go(0,0)}
