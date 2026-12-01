@@ -267,6 +267,52 @@ aside{display:none}
   <p class="foot">Boxes opened per problem, both drugs together. Study 3 (96 people), Pachur et al. (2014).</p>
 </section>
 
+<!-- 13b SM INDEX -->
+<section class="slide" data-steps="3" id="sl-sm">
+  <aside><b>In my head:</b> how do we know the direction of search?<br>
+  Step 1: "Not from the number of clicks, but from their order. After each box: is the next one in the same drug, or the same row? Same drug is what you need for EV, probability times outcome. Same row is what minimax needs: compare the worst outcomes. The SM index turns this into one number per person. It compares the person's steps with random clicking and corrects for how often they clicked. Zero means like random. Above zero: more within a drug. Below zero: more within a row. There is no fixed maximum."<br>
+  Step 2: "With money: 3.20. With side effects: 1.95. Both above zero, so people still search mostly within a drug. But with side effects clearly less."<br>
+  Step 3: "So: a shift toward row-by-row search, like minimax, not a full switch. And the difference is just significant, p = .05, with a large spread between people."<br>
+  Backup: formula in Böckenholt &amp; Hynan (1994); the paper reports only the direction (higher = more alternative-wise) and refers to its online supplement.</aside>
+  <h2>With side effects, search runs less within each drug</h2>
+  <div style="position:absolute;left:100px;top:190px;width:600px">
+    <p style="font-size:24px;color:var(--dim);font-weight:600">SM INDEX</p>
+    <p class="t" style="margin-top:8px">Measures the <b>order</b> of clicks, not the number</p>
+    <div class="t" style="margin-top:30px;font-size:28px;line-height:1.45">
+      <p><b class="money">Within one drug</b><br><span class="dim">probability → outcome: needed for EV</span></p>
+      <p style="margin-top:18px"><b class="feel">Within one row</b><br><span class="dim">outcome → outcome: what minimax needs</span></p>
+    </div>
+    <p class="t" style="margin-top:30px;font-size:28px">One number per person, compared with random clicking</p>
+    <div class="t" style="margin-top:22px;font-size:28px;line-height:1.5">
+      <p><b>0</b> <span class="dim">like random</span></p>
+      <p><b>above 0</b> <span class="dim">more within a drug</span></p>
+      <p><b>below 0</b> <span class="dim">more within a row</span></p>
+    </div>
+  </div>
+  <svg width="680" height="640" viewBox="0 0 680 640" style="position:absolute;left:760px;top:170px">
+    <text x="20" y="20" font-size="24" fill="var(--dim)">SM index, mean per person</text>
+    <g id="sm-bars" style="opacity:0">
+      <line x1="60" y1="460" x2="560" y2="460" stroke="var(--dim)" stroke-width="2"/>
+      <text x="48" y="468" text-anchor="end" font-size="22" fill="var(--dim)">0</text>
+      <text x="48" y="268" text-anchor="end" font-size="22" fill="var(--dim)">2</text>
+      <line x1="56" y1="260" x2="560" y2="260" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 6"/>
+      <rect x="120" y="140.0" width="150" height="320.0" fill="var(--money)"/><text x="195" y="124.0" text-anchor="middle" font-size="34" font-weight="700" fill="var(--money)">3.20</text>
+      <rect x="330" y="265.0" width="150" height="195.0" fill="var(--feel)"/><text x="405" y="249.0" text-anchor="middle" font-size="34" font-weight="700" fill="var(--feel)">1.95</text>
+      <text x="195" y="502" text-anchor="middle" font-size="28" font-weight="600" fill="var(--money)">money</text>
+      <text x="405" y="502" text-anchor="middle" font-size="28" font-weight="600" fill="var(--feel)">side effects</text>
+      <text x="195" y="542" text-anchor="middle" font-size="24" fill="var(--dim)">SD 5.97</text>
+      <text x="405" y="542" text-anchor="middle" font-size="24" fill="var(--dim)">SD 7.65</text>
+      <text x="20" y="582" font-size="20" fill="var(--dim)">SD = spread between people</text>
+    </g>
+    <g id="sm-gap" style="opacity:0">
+      <path d="M195 94 V76 H405 V209" fill="none" stroke="var(--ochre)" stroke-width="3"/>
+      <text x="300" y="64" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ochre)">−1.25, p = .05</text>
+    </g>
+  </svg>
+  <p id="sm-take" style="position:absolute;left:100px;right:100px;top:770px;font-size:30px;font-weight:700;opacity:0">Still above 0, but lower: a shift toward minimax-style search, not a switch.</p>
+  <p class="foot">SM index: Böckenholt &amp; Hynan (1994). Study 3 (96 people), Pachur et al. (2014). Higher = more alternative-wise; no fixed range.</p>
+</section>
+
 <!-- 14 NEGLECT -->
 <section class="slide" data-steps="3" id="sl-neglect">
   <aside><b>In my head:</b> what ties this together?<br>
@@ -340,7 +386,7 @@ aside{display:none}
 
 <!-- 20 Q&A -->
 <section class="slide" data-steps="1">
-  <aside>Questions. Backup numbers in the notes of slides 9, 13, 15 and 19.</aside>
+  <aside>Questions. Backup numbers in the notes of slides 9, 13, 15 and 20.</aside>
   <h1 style="margin-top:160px">Questions</h1>
   <div class="foot" style="line-height:1.6">
     Pachur, T., Hertwig, R., &amp; Wolkewitz, R. (2014). The affect gap in risky choice. <i>Decision, 1</i>(1), 64–78.<br>
@@ -1072,6 +1118,11 @@ fixTerms();if(document.fonts)document.fonts.ready.then(fixTerms);
   H['sl-affect']=s=>{show(q,s===0);show(im,s>=1);show(d,s>=2);show(f,s>=2);
     im.style.transition=STATIC?'none':'opacity .45s, width .7s, height .7s, top .7s, left .7s, border-radius .7s';
     Object.assign(im.style,s>=2?{top:'150px',left:'100px',width:'680px',height:'600px',borderRadius:'10px'}:{top:'0px',left:'0px',width:'1600px',height:'900px',borderRadius:'0px'})};
+})();
+
+// ---- SM INDEX ----
+(function(){const b=document.getElementById('sm-bars'),g=document.getElementById('sm-gap'),t=document.getElementById('sm-take');
+  H['sl-sm']=s=>{show(b,s>=1);show(g,s>=2);show(t,s>=2)};
 })();
 
 {const m=location.hash.match(/^#(\d+)(?:\.(\d+))?/);if(m){const c=Math.min(slides.length-1,Math.max(0,+m[1]-1));go(c,Math.min(+(m[2]||0),+slides[c].dataset.steps-1))}else go(0,0)}
