@@ -62,12 +62,12 @@ aside{display:none}
   <aside><b>In my head:</b> where do we come from, and what did classic theory leave out?<br>
   Step 1: "The idea is old. Bernoulli, 1738: weigh each outcome by its probability. Prospect theory, 1992, bends the probabilities, but keeps the same core: probability times outcome. No term for feelings."<br>
   Step 2: "Feelings came in from the side. 1975: heart rate before an electric shock does not care whether the shock is 50% or 100% likely. 2001: Rottenstreich and Hsee argue strong feelings make choices less sensitive to probability. 2002: Sunstein calls it probability neglect."<br>
-  Step 3: "And research followed. Among papers on decision making, the share that mentions emotion tripled: about 1% until the late 1990s, about 3% today. The jump starts around 2000."<br>
+  Step 3: "And research followed. Papers on emotion, affect or mood in decision making: almost none until the mid-1990s, then a steep rise, over 400 a year by 2013. Still a tiny share of all decision-making papers, about 0.3%, but growing fast." (Bars: number of papers. Blue line: share of all 'decision making' papers.)<br>
   Step 4: "Our paper, 2014: the first test inside each person. Same person, same worth, with and without the feeling."<br>
-  Source note: events are all cited in the paper. The curve is our own count in OpenAlex, not from the paper.</aside>
+  Source note: events are all cited in the paper. The chart is redrawn from Lerner, Li, Valdesolo &amp; Kassam (2015), Annual Review of Psychology, Figure 1; values read off the figure.</aside>
   <h2>For 250 years, theory left feelings out</h2>
   <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="time-g"></g></svg>
-  <p class="foot">Events cited in Pachur et al. (2014). Curve: own OpenAlex count, all fields, 3-year average. 2024: 4,781 of 152,566 “decision making” papers mention emotion.</p>
+  <p class="foot">Events cited in Pachur et al. (2014). Chart redrawn from Lerner, Li, Valdesolo &amp; Kassam (2015), <i>Annual Review of Psychology</i>, Fig. 1.</p>
 </section>
 
 <!-- 3b STUDY -->
@@ -346,6 +346,7 @@ aside{display:none}
     Pachur, T., Hertwig, R., &amp; Wolkewitz, R. (2014). The affect gap in risky choice. <i>Decision, 1</i>(1), 64–78.<br>
     DeKay, M. L., Hershey, J. C., Spranca, M. D., Ubel, P. A., &amp; Asch, D. A. (2006). Are medical treatments for individuals and groups like single-play and multiple-play gambles? <i>Judgment and Decision Making, 1</i>, 134–145.<br>
     Gigerenzer, G. (2004). Dread risk, September 11, and fatal traffic accidents. <i>Psychological Science, 15</i>, 286–287.<br>
+    Lerner, J. S., Li, Y., Valdesolo, P., &amp; Kassam, K. S. (2015). Emotion and decision making. <i>Annual Review of Psychology, 66</i>, 799–823.<br>
     Rottenstreich, Y., &amp; Hsee, C. K. (2001). Money, kisses, and electric shocks. <i>Psychological Science, 12</i>, 185–190.<br>
     Sunstein, C. R. (2002). Probability neglect: Emotions, worst cases, and law. <i>Yale Law Journal, 112</i>, 61–107.<br>
     Waters, E. A., Weinstein, N. D., Colditz, G. A., &amp; Emmons, K. M. (2007). Reducing aversion to side effects in preventive medical treatment decisions. <i>J. Exp. Psychol.: Applied, 13</i>, 11–21.
@@ -450,21 +451,26 @@ function icon(p,name,x,y,s,col){const g=el('g',{transform:`translate(${x} ${y}) 
     ev(feel,2002,AY+170,C.feel,[['2002 Sunstein'],['probability neglect']])];
   const ours=ev(g,2014,AY+170,C.ink,[['2014 Pachur et al.'],['affect gap,'],['tested within each person']]);
   const ring=el('circle',{cx:X(2014),cy:AY,r:16,fill:'none',stroke:C.ochre,'stroke-width':4,opacity:0},g);
-  // publication share
-  const SH=[0.37,0.66,0.79,0.74,0.57,0.51,0.68,0.67,0.7,0.73,0.74,0.85,0.9,0.97,1.06,1.11,1.14,1.2,1.14,1.13,1.06,1.04,1.13,1.14,1.26,1.26,1.3,1.32,1.49,1.75,1.92,1.96,1.97,2.04,2.07,2.19,2.22,2.39,2.35,2.42,2.48,2.63,2.73,2.8,2.83,2.9,2.94,2.97,2.92,2.92,2.87,2.87,2.87,2.97,3.06];
-  const CB=636,CS=36;const ch=el('g',{opacity:0},g);
-  let d='M'+X(1970)+' '+CB;SH.forEach((v,i)=>d+=' L'+X(1970+i).toFixed(1)+' '+(CB-v*CS).toFixed(1));d+=' L'+X(2024)+' '+CB+' Z';
-  el('path',{d,fill:C.ochre,'fill-opacity':.25,stroke:'none'},ch);
-  let l='';SH.forEach((v,i)=>l+=(i?' L':'M')+X(1970+i).toFixed(1)+' '+(CB-v*CS).toFixed(1));el('path',{d:l,fill:'none',stroke:C.ochre,'stroke-width':3},ch);
+  // publications: redrawn from Lerner et al. (2015), Annu Rev Psychol, Fig. 1 (values read off the figure, 1970-2013)
+  const NB=[0,0,0,0,0,0,0,0,0,0,2,1,0,1,1,3,3,4,3,5,7,5,6,9,1,6,13,11,35,29,31,53,98,96,105,139,167,220,248,242,291,441,353,431];
+  const PR=[1.5,0,0,0,0,0,0,0,0,0,1.7,1.2,0.6,1,0.5,1.2,1.1,1.2,0.8,1.5,1.7,0.9,1.1,1.6,0.2,0.6,1.6,1,2.9,2.1,2,2.8,4.4,3.9,3.6,4.1,4.6,6,6.4,6,8.5,14.5,19.8,30.3]; // in units of 0.01 %
+  const CB=636,HT=112,ch=el('g',{opacity:0},g),bw=(X(1971)-X(1970))*.7;
+  NB.forEach((v,i)=>{const h=v/450*HT;el('rect',{x:X(1970+i)-bw/2,y:CB-h,width:bw,height:h,fill:C.ochre,'fill-opacity':.45},ch)});
+  let l='';PR.forEach((v,i)=>l+=(i?' L':'M')+X(1970+i).toFixed(1)+' '+(CB-v/30*HT).toFixed(1));
+  el('path',{d:l,fill:'none',stroke:C.money,'stroke-width':3},ch);
   // axes
-  const YA=X(1970)-14;
+  const YA=X(1970)-14,YB=X(2013)+14;
   el('line',{x1:YA,y1:CB,x2:X(2024)+10,y2:CB,stroke:C.dim,'stroke-width':2},ch);
-  el('line',{x1:YA,y1:CB,x2:YA,y2:CB-3*CS-8,stroke:C.dim,'stroke-width':2},ch);
-  [0,1,2,3].forEach(v=>{el('line',{x1:YA-6,y1:CB-v*CS,x2:YA,y2:CB-v*CS,stroke:C.dim,'stroke-width':2},ch);
-    txt(ch,YA-12,CB-v*CS+7,v+'%',{'text-anchor':'end','font-size':20,fill:C.dim})});
+  el('line',{x1:YA,y1:CB,x2:YA,y2:CB-HT-8,stroke:C.dim,'stroke-width':2},ch);
+  el('line',{x1:YB,y1:CB,x2:YB,y2:CB-HT-8,stroke:C.dim,'stroke-width':2},ch);
+  [0,200,400].forEach(v=>{const y=CB-v/450*HT;el('line',{x1:YA-6,y1:y,x2:YA,y2:y,stroke:C.dim,'stroke-width':2},ch);
+    txt(ch,YA-12,y+7,v,{'text-anchor':'end','font-size':20,fill:C.dim})});
+  [0,0.1,0.2,0.3].forEach(v=>{const y=CB-v/0.3*HT;el('line',{x1:YB,y1:y,x2:YB+6,y2:y,stroke:C.money,'stroke-width':2},ch);
+    txt(ch,YB+12,y+7,v?v.toFixed(1)+'%':'0%',{'font-size':20,fill:C.money})});
   for(let y=1970;y<=2020;y+=10){el('line',{x1:X(y),y1:CB,x2:X(y),y2:CB+6,stroke:C.dim,'stroke-width':2},ch);
     txt(ch,X(y),CB+28,y,{'text-anchor':'middle','font-size':20,fill:C.dim})}
-  txt(ch,YA,CB-3*CS-24,'Of all papers on “decision making”: % that also mention emotion',{'font-size':22,'font-weight':600,fill:C.ochre});
+  txt(ch,YA,CB-HT-24,'Bars: papers on emotion, affect or mood and decision making',{'font-size':22,'font-weight':600,fill:C.ochre});
+  txt(ch,X(2024)+10,CB-HT-24,'Line: share of all “decision making” papers',{'text-anchor':'end','font-size':22,'font-weight':600,fill:C.money});
   R['sl-time']=()=>{[fT,...fe,ours,ring,ch].forEach(e=>e.style.opacity=0)};
   H['sl-time']=s=>{show(fT,s>=1);fe.forEach((e,i)=>show(e,s>=1,i*250));show(ch,s>=2);show(ours,s>=3);show(ring,s>=3)};
 })();
