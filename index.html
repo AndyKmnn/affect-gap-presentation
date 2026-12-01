@@ -256,12 +256,12 @@ aside{display:none}
 </section>
 
 <!-- 13 LOOKS -->
-<section class="slide" data-steps="4" id="sl-looks">
+<section class="slide" data-steps="3" id="sl-looks">
   <aside><b>In my head:</b> which pattern shows up?<br>
   Step 1: "With money, people open probability and outcome boxes equally often, about 5.5 times per problem."<br>
   Step 2: "With money, probabilities and outcomes get the same looks: 5.5 and 5.6. With side effects, both drop, but now they differ: probabilities 4.0, outcomes 4.5. People look at how bad it is more than at how likely."<br>
   Step 3: "Overall, about a quarter fewer clicks: 8.5 instead of 11.1."<br>
-  Step 4: "And the search is less alternative-wise, more row by row. Exactly the pattern minimax needs." (Backup: SM index 3.20 vs. 1.95, p = .05; higher = more alternative-wise.)</aside>
+  Next slide: the direction of search (SM index).</aside>
   <h2>With side effects, probabilities get fewer looks</h2>
   <svg width="1400" height="680" viewBox="0 0 1400 680" style="margin-top:20px"><g id="looks-g"></g></svg>
   <p class="foot">Boxes opened per problem, both drugs together. Study 3 (96 people), Pachur et al. (2014).</p>
@@ -826,7 +826,7 @@ function icon(p,name,x,y,s,col){const g=el('g',{transform:`translate(${x} ${y}) 
   el('rect',{x:X0,y:ty,width:11.12*TK,height:BH,fill:C.money},tot);txt(tot,X0+11.12*TK+12,ty+30,'11.1',{'font-size':26,'font-weight':700,fill:C.money});
   el('rect',{x:X0,y:ty+BH+8,width:8.47*TK,height:BH,fill:C.feel},tot);txt(tot,X0+8.47*TK+12,ty+BH+38,'8.5',{'font-size':26,'font-weight':700,fill:C.feel});
   txt(tot,X0+11.12*TK+100,ty+BH+8,'about a quarter fewer',{'font-size':26,fill:C.dim});
-  const pat=el('g',{opacity:0},g);txt(pat,X0,640,'Search: less alternative-wise, more dimension-wise, like minimax.',{'font-size':28,'font-weight':700});
+  const pat=el('g',{opacity:0},g);
   R['sl-looks']=()=>{B.forEach(b=>{setA(b.rf,{width:0});b.tf.textContent='';b.d.textContent=''});[lf,tot,pat].forEach(e=>e.style.opacity=0);most.textContent=''};
   H['sl-looks']=s=>{show(lf,s>=1);
     B.forEach(b=>{const w=s>=1?b.f*K:0;anim(b.rf,{width:w});b.tf.textContent=s>=1?b.f.toFixed(1):'';setA(b.tf,{x:X0+w+12});
